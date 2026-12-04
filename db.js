@@ -238,7 +238,7 @@ db.exec(`
     UNIQUE(user_id, collection_slug)
   );
 
-  -- ===== НОВЫЕ ТАБЛИЦЫ ДЛЯ 40+ МЕХАНИК =====
+  -- ===== НОВЫЕ ТАБЛИЦЫ =====
   CREATE TABLE IF NOT EXISTS price_alerts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
@@ -329,6 +329,7 @@ db.exec(`
     expires_at INTEGER,
     xp INTEGER DEFAULT 0,
     level INTEGER DEFAULT 1,
+    total_xp INTEGER DEFAULT 0,
     UNIQUE(user_id)
   );
   CREATE TABLE IF NOT EXISTS season_quests (
@@ -346,6 +347,13 @@ db.exec(`
     user_id INTEGER,
     level INTEGER,
     claimed INTEGER DEFAULT 0,
+    UNIQUE(user_id, level)
+  );
+  CREATE TABLE IF NOT EXISTS season_rewards_claimed (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    level INTEGER,
+    claimed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, level)
   );
   CREATE TABLE IF NOT EXISTS account_listings (
@@ -430,12 +438,15 @@ db.exec(`
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     UNIQUE(user_id, nft_slug)
   );
-  CREATE TABLE IF NOT EXISTS season_rewards_claimed (
+  CREATE TABLE IF NOT EXISTS quest_progress (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
-    level INTEGER,
-    claimed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(user_id, level)
+    code TEXT,
+    progress INTEGER DEFAULT 0,
+    target INTEGER DEFAULT 1,
+    day TEXT,
+    claimed INTEGER DEFAULT 0,
+    UNIQUE(user_id, code, day)
   );
 `);
 
@@ -460,12 +471,10 @@ const migrations = [
   "ALTER TABLE auctions ADD COLUMN reserve_price REAL DEFAULT 0",
   "ALTER TABLE auctions ADD COLUMN is_urgent INTEGER DEFAULT 0",
   "ALTER TABLE logs ADD COLUMN ip TEXT",
-  // профиль
   "ALTER TABLE users ADD COLUMN bio TEXT",
   "ALTER TABLE users ADD COLUMN avatar_emoji TEXT DEFAULT '❄'",
   "ALTER TABLE users ADD COLUMN cover_style TEXT DEFAULT 'winter'",
   "ALTER TABLE users ADD COLUMN pinned_nft_slug TEXT",
-  // механики
   "ALTER TABLE listings ADD COLUMN ice_auction INTEGER DEFAULT 0",
   "ALTER TABLE listings ADD COLUMN views INTEGER DEFAULT 0",
   "ALTER TABLE auctions ADD COLUMN anti_snipe_sec INTEGER DEFAULT 60",
