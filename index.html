@@ -181,37 +181,59 @@ h2 { font-size:18px; margin:18px 0 10px; }
 .seller-link { cursor:pointer; color:var(--blue); text-decoration:underline; transition:color .2s; }
 .seller-link:hover { color:var(--cyan); }
 
-/* НОВЫЕ МЕХАНИКИ */
+/* ===== ПРОФИЛЬ КАК У ДУРОВА ===== */
+.tg-profile {
+    position:relative; margin-top:16px; padding:26px 18px 18px;
+    border-radius:26px; border:1px solid var(--heroBorder);
+    background: radial-gradient(circle at 50% 0%, rgba(108,196,255,0.25), transparent 55%), linear-gradient(160deg,var(--hero1),var(--hero2));
+    text-align:center; animation:fadeUp .5s ease both; overflow:hidden;
+}
+.tg-profile::before { content:"❄ ❅ ❆ ✻ ❄ ❅ ❆"; position:absolute; top:8px; left:0; right:0; font-size:14px; color:rgba(255,255,255,.10); letter-spacing:14px; animation:floaty 5s ease-in-out infinite; pointer-events:none; }
+.tg-back { position:absolute; top:14px; left:14px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.18); color:#fff; font-size:22px; line-height:1; cursor:pointer; transition:all .25s; z-index:3; }
+.tg-back:hover { background:rgba(255,255,255,.16); transform:scale(1.06); }
+.tg-avatar-wrap { display:flex; justify-content:center; margin-bottom:12px; }
+.tg-avatar { width:92px; height:92px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--accent2)); display:flex; align-items:center; justify-content:center; font-size:38px; font-weight:800; border:3px solid var(--blue); box-shadow:0 0 0 6px rgba(108,196,255,.10), 0 12px 34px rgba(0,0,0,.45); animation:glowPulse 3s ease-in-out infinite; }
+.tg-name-row { display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:4px; }
+.tg-name-row h2 { font-size:23px; margin:0; font-weight:900; text-shadow:0 0 24px rgba(108,196,255,.25); }
+.tg-badge { display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; border-radius:50%; background:var(--accent); color:#fff; font-size:12px; box-shadow:0 0 12px rgba(74,168,255,.4); }
+.tg-sub { font-size:12.5px; color:var(--muted); margin-bottom:16px; }
+.tg-actions { display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+.tg-action { background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:10px 12px; min-width:72px; color:#fff; font-size:11px; font-weight:700; cursor:pointer; display:flex; flex-direction:column; align-items:center; gap:4px; transition:all .25s; }
+.tg-action:hover { background:rgba(255,255,255,.13); transform:translateY(-2px); border-color:var(--blue); }
+.tg-action-icon { font-size:18px; }
+.tg-link-card { display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,.22); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px 14px; text-align:left; }
+.tg-link-title { font-size:11px; color:var(--muted); margin-bottom:2px; }
+.tg-link-url { font-size:13px; color:var(--blue); font-weight:600; word-break:break-all; }
+.tg-link-copy { background:var(--accent); border:none; border-radius:10px; color:#fff; width:36px; height:36px; font-size:16px; cursor:pointer; transition:all .25s; }
+.tg-link-copy:hover { transform:scale(1.08); }
+
+/* Закреплённый NFT */
+.pinned-card { margin-top:14px; background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--gold); border-radius:18px; padding:12px; text-align:left; animation:pop .4s ease both; }
+.pinned-title { font-size:11px; color:var(--gold); font-weight:800; margin-bottom:8px; letter-spacing:1px; }
+.pinned-body { display:flex; gap:12px; align-items:center; }
+.pinned-img { width:64px; height:64px; border-radius:12px; overflow:hidden; background:#0d1a2e; flex-shrink:0; }
+.pinned-img img { width:100%; height:100%; object-fit:cover; }
+.pinned-info h4 { font-size:14px; margin-bottom:3px; }
+.pinned-info p { font-size:11px; color:var(--muted); }
+.pinned-actions { display:flex; gap:6px; margin-top:8px; }
+
+/* ===== МЕХАНИКИ ===== */
 .mech-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; margin-top:12px; }
 .mech-card { background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--border); border-radius:16px; padding:13px; text-align:left; transition:all .3s; animation:pop .4s ease both; }
 .mech-card:hover { border-color:var(--blue); transform:translateY(-2px); }
 .mech-card h4 { font-size:13px; margin-bottom:4px; }
 .mech-card p { font-size:11px; color:var(--muted); margin-bottom:8px; }
 .mech-card button { width:100%; }
-.snow-bonus { margin-top:14px; padding:16px 18px; border-radius:18px; border:1px dashed var(--gold); background:linear-gradient(120deg,rgba(255,215,122,.08),transparent); display:flex; align-items:center; justify-content:space-between; gap:10px; animation:fadeUp .5s ease both; }
-.snow-bonus .txt { font-size:12.5px; color:var(--muted); }
-.snow-bonus .txt b { color:var(--gold); }
-.winter-case { margin-top:14px; padding:18px; border-radius:20px; text-align:center; border:1px solid var(--heroBorder); background:radial-gradient(circle at 50% 0%, rgba(108,196,255,.18), transparent 60%), var(--panel); animation:fadeUp .5s ease both; }
-.winter-case h3 { font-size:16px; margin-bottom:6px; }
-.winter-case p { font-size:12px; color:var(--muted); margin-bottom:12px; }
-.case-prizes { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin-bottom:12px; }
-.case-prize { background:rgba(108,196,255,.1); border:1px solid var(--blue); border-radius:10px; padding:8px 10px; font-size:11px; color:var(--blue); }
-.garland { display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:8px; }
-.garland-dot { width:12px; height:12px; border-radius:50%; background:var(--border); transition:all .4s; }
-.garland-dot.on { background:var(--gold); box-shadow:0 0 12px var(--gold); animation:twinkle 1.5s infinite; }
-.ice-auction-badge { display:inline-block; background:linear-gradient(90deg,#6cc4ff,#a8ecff); color:#04121f; font-size:9px; font-weight:900; padding:2px 6px; border-radius:6px; margin-left:4px; }
-.quest-row { display:flex; justify-content:space-between; align-items:center; padding:9px; border-bottom:1px solid var(--border); font-size:12px; }
-.quest-row.done { color:var(--green); }
-.quest-row .reward { color:var(--gold); font-weight:700; }
-.streak-box { display:flex; gap:5px; margin-top:8px; }
-.streak-day { flex:1; height:8px; border-radius:4px; background:var(--border); transition:all .4s; }
-.streak-day.on { background:var(--gold); box-shadow:0 0 10px var(--gold); }
-.lottery-box { margin-top:12px; padding:16px; border-radius:18px; border:1px solid var(--heroBorder); background:var(--panel); text-align:center; }
-.lottery-box h4 { font-size:14px; margin-bottom:6px; }
-.lottery-box p { font-size:11px; color:var(--muted); margin-bottom:10px; }
-.lottery-tickets { font-size:12px; color:var(--gold); font-weight:700; margin-bottom:8px; }
+
+/* ===== РЕДАКТОР ПРОФИЛЯ ===== */
+.edit-avatar { display:flex; justify-content:center; align-items:center; gap:8px; margin-bottom:12px; }
+.edit-avatar input { width:60px; height:60px; text-align:center; font-size:30px; background:var(--card); border:1px solid var(--border); border-radius:16px; color:#fff; outline:none; }
+.cover-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+.cover-btn { flex:1; min-width:70px; padding:10px; border-radius:10px; border:1px solid var(--border); background:var(--card); color:var(--text); font-size:11px; font-weight:700; cursor:pointer; }
+.cover-btn.active { border-color:var(--accent); background:var(--accent); color:#fff; }
+
 @media (max-width:860px) { .grid { grid-template-columns:repeat(3,1fr); } .mech-grid { grid-template-columns:1fr; } }
-@media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); gap:9px; } .card-img { height:110px; } .wallet-cards { grid-template-columns:1fr; } .b-nav-btn { font-size:10px; padding:5px 3px; } .roulette-prizes { grid-template-columns:repeat(2,1fr); } }
+@media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); gap:9px; } .card-img { height:110px; } .wallet-cards { grid-template-columns:1fr; } .b-nav-btn { font-size:10px; padding:5px 3px; } .roulette-prizes { grid-template-columns:repeat(2,1fr); } .profile-status-grid { grid-template-columns:repeat(2,1fr); } }
 </style>
 </head>
 <body data-theme="winter">
@@ -230,7 +252,7 @@ h2 { font-size:18px; margin:18px 0 10px; }
 </header>
 
 <div class="container">
-    <!-- РЫНОК — ГЛАВНАЯ -->
+    <!-- РЫНОК -->
     <div id="sec-market" class="section active">
         <section class="hero">
             <h1>Зимний рынок 2026 ❄</h1>
@@ -240,24 +262,6 @@ h2 { font-size:18px; margin:18px 0 10px; }
                 <button class="btn-spin" onclick="openRoulette()">🎰 Рулетка</button>
             </div>
         </section>
-
-        <div class="snow-bonus">
-            <div class="txt">🎁 <b>Снежный бонус</b><br>Ежедневный вход: +1 TON активности</div>
-            <button class="btn-primary" onclick="claimSnowBonus()">Забрать</button>
-        </div>
-
-        <div class="winter-case">
-            <h3>❄ Зимний кейс</h3>
-            <p>Платный кейс: 5 TON. Внутри — бонусы, звёзды и шанс на редкий лот.</p>
-            <div class="case-prizes">
-                <div class="case-prize">10 ⭐</div>
-                <div class="case-prize">25 ⭐</div>
-                <div class="case-prize">2 TON</div>
-                <div class="case-prize">❄ Редкий</div>
-            </div>
-            <button class="btn-primary" onclick="openWinterCase()">Открыть за 5 TON</button>
-        </div>
-
         <div class="catalog-head"><h2>📊 Рынок</h2><button class="btn-glass" onclick="loadMarket(); loadIncomingOffers(); loadSalesHistory();">🔄</button></div>
         <input type="text" class="search-box" id="marketSearch" placeholder="🔍 Поиск по названию..." oninput="renderMarket()">
         <div class="filters">
@@ -282,6 +286,7 @@ h2 { font-size:18px; margin:18px 0 10px; }
         <div class="listings-list" id="salesHistoryList"></div>
     </div>
 
+    <!-- ИНВЕНТАРЬ -->
     <div id="sec-inventory" class="section">
         <div class="catalog-head"><h2>🎒 Мои NFT</h2></div>
         <div class="grid" id="invGrid"></div>
@@ -293,23 +298,62 @@ h2 { font-size:18px; margin:18px 0 10px; }
         <div class="listings-list" id="trialsList"></div>
     </div>
 
+    <!-- АУКЦИОНЫ -->
     <div id="sec-auctions" class="section">
         <div class="catalog-head"><h2>⏳ Аукционы</h2><button class="btn-glass" onclick="loadAuctions();">🔄</button></div>
         <div class="grid" id="auctionGrid"></div>
     </div>
 
+    <!-- ПРОФИЛЬ -->
     <div id="sec-profile" class="section">
-        <div class="profile-header">
-            <div class="avatar" id="uAvatar">❄</div>
-            <div>
-                <h3 id="uName">Гость</h3>
-                <p id="uMeta" style="font-size:12px;color:var(--muted)">Не авторизован</p>
+        <!-- Шапка как у Дурова -->
+        <div class="tg-profile" id="tgProfile">
+            <button class="tg-back" onclick="goTab('market')">‹</button>
+            <div class="tg-avatar-wrap">
+                <div class="tg-avatar" id="uAvatar">❄</div>
+            </div>
+            <div class="tg-name-row">
+                <h2 id="uName">Гость</h2>
+                <span class="tg-badge" id="uBadge" style="display:none">✅</span>
+                <span class="tg-emoji" id="uEmoji">❄</span>
+            </div>
+            <p class="tg-sub" id="uMeta">Не авторизован</p>
+            <div class="tg-actions">
+                <button class="tg-action" onclick="openExchange()">
+                    <span class="tg-action-icon">🔄</span>
+                    <span class="tg-action-lbl">Обмен</span>
+                </button>
+                <button class="tg-action" onclick="openWithdraw('TON')">
+                    <span class="tg-action-icon">📤</span>
+                    <span class="tg-action-lbl">Вывести</span>
+                </button>
+                <button class="tg-action" onclick="goTab('market')">
+                    <span class="tg-action-icon">🔍</span>
+                    <span class="tg-action-lbl">Рынок</span>
+                </button>
+                <button class="tg-action" onclick="openProfileEdit()">
+                    <span class="tg-action-icon">✏️</span>
+                    <span class="tg-action-lbl">Настроить</span>
+                </button>
+            </div>
+            <div class="tg-link-card">
+                <div>
+                    <div class="tg-link-title">Реферальная ссылка</div>
+                    <div class="tg-link-url" id="refLink">https://tagenmarket.onrender.com/?ref=0</div>
+                </div>
+                <button class="tg-link-copy" onclick="copyRefLink()">⧉</button>
             </div>
         </div>
+
+        <!-- Закреплённый NFT -->
+        <div id="pinnedBlock" style="display:none"></div>
+
+        <!-- Балансы -->
         <div class="wallet-cards">
             <div class="w-card"><small>💎 TON</small><strong id="pTon">0 TON</strong><div class="w-actions"><button class="w-in" onclick="openTopup()">+ Пополнить</button><button class="w-out" onclick="openWithdraw('TON')">↑ Вывести</button></div></div>
             <div class="w-card"><small>⭐ Stars</small><strong id="pStars">0 ⭐</strong><div class="w-actions"><button class="w-in" onclick="openTopup()">+ Пополнить</button><button class="w-out" onclick="openWithdraw('STARS')">↑ Вывести</button></div></div>
         </div>
+
         <div class="row" style="margin-top:10px">
             <button class="btn-list" onclick="openExchange()">🔄 Обмен</button>
             <button class="btn-boost" onclick="openRoulette()">🎰 Рулетка</button>
@@ -317,6 +361,32 @@ h2 { font-size:18px; margin:18px 0 10px; }
             <button class="btn-swap" onclick="openPromo()">🎟 Промокод</button>
         </div>
 
+        <!-- Механики -->
+        <div class="catalog-head"><h2>🎮 Механики</h2></div>
+        <div class="mech-grid" id="mechGrid"></div>
+
+        <!-- Сезонный пропуск -->
+        <div class="catalog-head"><h2>🎫 Сезонный пропуск</h2></div>
+        <div class="listings-list" id="seasonBlock"></div>
+
+        <!-- Алерты -->
+        <div class="catalog-head"><h2>🔔 Алерты цен</h2></div>
+        <div class="listings-list" id="alertsList"><div class="empty">Нет алертов</div></div>
+        <button class="btn-glass" onclick="openAlertModal()" style="width:100%;margin-bottom:10px">+ Создать алерт</button>
+
+        <!-- Коллекции -->
+        <div class="catalog-head"><h2>📚 Мои коллекции</h2></div>
+        <div class="listings-list" id="collectionsList"><div class="empty">Нет коллекций</div></div>
+
+        <!-- Обмены -->
+        <div class="catalog-head"><h2>🔄 Обмен NFT</h2></div>
+        <div class="listings-list" id="tradeOffersList"><div class="empty">Нет входящих</div></div>
+
+        <!-- Продажа аккаунта -->
+        <div class="catalog-head"><h2>👤 Продажа аккаунта</h2></div>
+        <div class="listings-list" id="accountBlock"></div>
+
+        <!-- Тема -->
         <div class="catalog-head"><h2>🎨 Тема</h2></div>
         <div class="theme-row">
             <button class="theme-btn" data-theme-btn="dark" onclick="setTheme('dark')">🌙 Тёмная</button>
@@ -325,18 +395,12 @@ h2 { font-size:18px; margin:18px 0 10px; }
             <button class="theme-btn" data-theme-btn="halloween" onclick="setTheme('halloween')">🎃 Хэллоуин</button>
         </div>
 
-        <div class="catalog-head"><h2>🏆 Гирлянда достижений</h2></div>
-        <div class="garland" id="garland"></div>
-
-        <!-- 25 МЕХАНИК -->
-        <div class="catalog-head"><h2>🎮 Механики (25)</h2></div>
-        <div class="mech-grid" id="mechGrid"></div>
-
         <div class="catalog-head"><h2>📜 История транзакций</h2></div>
         <div class="listings-list" id="txList"></div>
         <div class="catalog-head"><h2>🏆 Топ продавцов</h2></div>
         <div class="listings-list" id="topSellersList"></div>
 
+        <!-- Админка -->
         <div id="adminSection" style="display:none">
             <div class="catalog-head"><h2>🔑 Админ-панель</h2></div>
             <div class="row" style="margin-bottom:10px">
@@ -356,20 +420,10 @@ h2 { font-size:18px; margin:18px 0 10px; }
             <div class="listings-list" id="adminListingsList"></div>
             <div class="catalog-head"><h2>⏳ Активные аукционы</h2></div>
             <div class="listings-list" id="adminAuctionsList"></div>
-            <div class="catalog-head"><h2>🎰 Рулетка</h2></div>
-            <div class="listings-list" id="adminRouletteList"></div>
             <div class="catalog-head"><h2>💰 Финансы</h2></div>
             <div class="listings-list" id="adminFinanceList"></div>
-            <div class="catalog-head"><h2>🏆 Топ по балансу</h2></div>
-            <div class="listings-list" id="adminRichList"></div>
             <div class="catalog-head"><h2>🛡 Гаранты</h2></div>
             <div class="listings-list" id="adminGuaranteesList"></div>
-            <div class="catalog-head"><h2>📢 Массовые операции</h2></div>
-            <div class="row" style="margin-bottom:10px">
-                <button class="btn-buy" onclick="openBroadcast()">📢 Рассылка</button>
-                <button class="btn-buy" onclick="openMassBalance()">💰 Начислить всем</button>
-                <button class="btn-buy" onclick="openMassGiveNft()">🎁 NFT всем</button>
-            </div>
             <div class="catalog-head"><h2>📝 Логи</h2></div>
             <div class="listings-list" id="adminLogsList"></div>
         </div>
@@ -394,11 +448,18 @@ h2 { font-size:18px; margin:18px 0 10px; }
 <div class="modal" id="giveNftModal"><div class="modal-box"><h3>Выдать NFT</h3><select class="m-input" id="giveUserId"></select><select class="m-input" id="giveNftSlug"></select><input type="number" class="m-input" id="giveNftCount" value="1" placeholder="Кол-во"><button class="btn-primary" onclick="adminGiveNft()" style="width:100%;margin-bottom:8px">Выдать</button><button class="btn-glass" onclick="closeM('giveNftModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="balanceModal"><div class="modal-box"><h3>Изменить баланс</h3><select class="m-input" id="balUserId"></select><select class="m-input" id="balCurrency"><option value="TON">💎 TON</option><option value="STARS">⭐ Stars</option></select><input type="number" class="m-input" id="balAmount" placeholder="+/- сумма"><button class="btn-primary" onclick="adminBalance()" style="width:100%;margin-bottom:8px">Применить</button><button class="btn-glass" onclick="closeM('balanceModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="roleModal"><div class="modal-box"><h3>Изменить роль</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px" id="roleSub"></p><select class="m-input" id="roleSelect"><option value="user">👤 Пользователь</option><option value="moder">🛡 Модератор</option></select><button class="btn-primary" onclick="adminSetRole()" style="width:100%;margin-bottom:8px">Применить</button><button class="btn-glass" onclick="closeM('roleModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="broadcastModal"><div class="modal-box"><h3>📢 Рассылка всем</h3><input type="text" class="m-input" id="bcTitle" placeholder="Заголовок"><input type="text" class="m-input" id="bcText" placeholder="Текст"><button class="btn-primary" onclick="doBroadcast()" style="width:100%;margin-bottom:8px">Отправить</button><button class="btn-glass" onclick="closeM('broadcastModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="massBalanceModal"><div class="modal-box"><h3>💰 Начислить всем</h3><select class="m-input" id="mbCurrency"><option value="TON">💎 TON</option><option value="STARS">⭐ Stars</option></select><input type="number" class="m-input" id="mbAmount" placeholder="Сумма (+/-)"><button class="btn-primary" onclick="doMassBalance()" style="width:100%;margin-bottom:8px">Применить</button><button class="btn-glass" onclick="closeM('massBalanceModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="massGiveNftModal"><div class="modal-box"><h3>🎁 NFT всем</h3><select class="m-input" id="mgnNft"></select><button class="btn-primary" onclick="doMassGiveNft()" style="width:100%;margin-bottom:8px">Выдать</button><button class="btn-glass" onclick="closeM('massGiveNftModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="sellerModal"><div class="modal-box" style="max-width:450px"><h3 id="sellerName">Продавец</h3><div id="sellerBody" style="text-align:left;font-size:13px;max-height:60vh;overflow-y:auto;margin:10px 0"></div><button class="btn-glass" onclick="closeM('sellerModal')" style="width:100%">Закрыть</button></div></div>
 <div class="modal" id="reviewModal"><div class="modal-box"><h3>Оставить отзыв</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px" id="reviewSub"></p><div class="stars-row" id="reviewStars"></div><input type="text" class="m-input" id="reviewText" placeholder="Комментарий (необязательно)"><button class="btn-primary" onclick="submitReview()" style="width:100%;margin-bottom:8px">Отправить</button><button class="btn-glass" onclick="closeM('reviewModal')" style="width:100%">Отмена</button></div></div>
+
+<!-- Модалки механик -->
+<div class="modal" id="profileEditModal"><div class="modal-box"><h3>✏️ Настроить профиль</h3><div class="edit-avatar"><input type="text" id="editAvatar" maxlength="2" placeholder="❄"></div><input type="text" class="m-input" id="editBio" placeholder="Био (до 200)" maxlength="200"><div class="cover-row" id="coverRow"><button class="cover-btn active" data-cover="winter" onclick="pickCover('winter')">❄ Зима</button><button class="cover-btn" data-cover="newyear" onclick="pickCover('newyear')">🎄 НГ</button><button class="cover-btn" data-cover="dark" onclick="pickCover('dark')">🌙 Тёмная</button><button class="cover-btn" data-cover="halloween" onclick="pickCover('halloween')">🎃 Хэлл</button></div><button class="btn-primary" onclick="saveProfile()" style="width:100%;margin-bottom:8px">Сохранить</button><button class="btn-glass" onclick="closeM('profileEditModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="alertModal"><div class="modal-box"><h3>🔔 Алерт цены</h3><input type="text" class="m-input" id="alertSlug" placeholder="NFT slug (например plushpepe)"><input type="number" class="m-input" id="alertPrice" placeholder="Целевая цена в TON"><button class="btn-primary" onclick="createAlert()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('alertModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="collectionModal"><div class="modal-box"><h3>📚 Коллекция</h3><input type="text" class="m-input" id="colName" placeholder="Название"><input type="text" class="m-input" id="colSlugs" placeholder="Slug через запятую"><div class="toggle-row"><span>Публичная</span><input type="checkbox" id="colPublic" checked></div><button class="btn-primary" onclick="createCollection()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('collectionModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="craftModal"><div class="modal-box"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 редкий</p><input type="text" class="m-input" id="craftSlug" placeholder="Slug (например snowglobe)"><button class="btn-primary" onclick="doCraft()" style="width:100%;margin-bottom:8px">Крафтить</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="blindModal"><div class="modal-box"><h3>🎭 Аукцион вслепую</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">Ставки скрыты до конца</p><input type="text" class="m-input" id="blindSlug" placeholder="NFT slug из инвентаря"><input type="number" class="m-input" id="blindStart" placeholder="Старт TON"><input type="number" class="m-input" id="blindHours" placeholder="Часы" value="24"><button class="btn-primary" onclick="doBlindAuction()" style="width:100%;margin-bottom:8px">Запустить</button><button class="btn-glass" onclick="closeM('blindModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="accountModal"><div class="modal-box"><h3>👤 Продажа аккаунта</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">Комиссия 5%. Покупатель получает ник, балансы и NFT.</p><input type="number" class="m-input" id="accPrice" placeholder="Цена TON"><button class="btn-primary" onclick="doAccountList()" style="width:100%;margin-bottom:8px">Выставить</button><button class="btn-glass" onclick="closeM('accountModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="seasonModal"><div class="modal-box"><h3>🎫 Сезонный пропуск</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">50 TON. 30 дней. XP за действия. Награды за уровни.</p><div class="listings-list" id="seasonQuestsList" style="margin-bottom:10px"></div><button class="btn-primary" onclick="buySeason()" style="width:100%;margin-bottom:8px">Купить за 50 TON</button><button class="btn-glass" onclick="closeM('seasonModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="weeklyModal"><div class="modal-box"><h3>🎿 Зимний пропуск</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">10 TON. 7 дней. Ускоренный доступ к зимним механикам.</p><button class="btn-primary" onclick="buyWeekly()" style="width:100%;margin-bottom:8px">Купить за 10 TON</button><button class="btn-glass" onclick="closeM('weeklyModal')" style="width:100%">Отмена</button></div></div>
 
 <nav class="bottom-nav">
     <button class="b-nav-btn active" id="bnav-market" onclick="goTab('market')"><span class="ico">📊</span><span>Рынок</span></button>
@@ -428,39 +489,10 @@ let currentUser = null;
 let curListingItem = null, curAuctionItem = null, curOfferListing = null, curBidAuction = null;
 let favorites = [], allUsers = [], curRoleUser = null;
 let wdNftItem = null, wdCurrency = 'TON';
-let curFilter = 'all';
 let marketData = [], watchlist = [];
 let curSellerId = null, curReviewRating = 5;
 let sseConn = null;
-
-/* ===== 25 МЕХАНИК ===== */
-const MECHS = [
-  {id:'snowbonus', icon:'🎁', title:'Снежный бонус', desc:'Ежедневный вход +1 TON активности', action:'claimSnowBonus()'},
-  {id:'wintercase', icon:'❄', title:'Зимний кейс', desc:'Платный кейс 5 TON', action:'openWinterCase()'},
-  {id:'iceauc', icon:'🧊', title:'Ледяной аукцион', desc:'Аукционы только TON', action:'goTab(\"auctions\")'},
-  {id:'streak', icon:'🔥', title:'Серия входов', desc:'5 дней подряд +5 ⭐', action:'claimStreak()'},
-  {id:'quests', icon:'📋', title:'Ежедневные квесты', desc:'3 задания в день', action:'renderQuests()'},
-  {id:'lottery', icon:'🎟', title:'Лотерея', desc:'Билет за активность', action:'openLottery()'},
-  {id:'garland', icon:'🏆', title:'Гирлянда достижений', desc:'Прогресс действий', action:'renderGarland()'},
-  {id:'watch', icon:'👁', title:'Слежение', desc:'Отслеживай категории', action:'goTab(\"market\")'},
-  {id:'fav', icon:'❤️', title:'Избранное', desc:'Сохраняй NFT', action:'goTab(\"market\")'},
-  {id:'trial', icon:'👗', title:'Примерка', desc:'24ч за 0.1 TON', action:'goTab(\"inventory\")'},
-  {id:'evaluate', icon:'📊', title:'Оценка NFT', desc:'0.2 TON', action:'goTab(\"inventory\")'},
-  {id:'boost', icon:'🔥', title:'Буст лота', desc:'Топ на 24ч за 1 TON', action:'goTab(\"market\")'},
-  {id:'guarantee', icon:'🛡', title:'Гарант', desc:'Сделка 3%', action:'goTab(\"market\")'},
-  {id:'private', icon:'🔒', title:'Приватный лот', desc:'0.5 TON', action:'goTab(\"inventory\")'},
-  {id:'urgentauc', icon:'⚡', title:'Срочный аукцион', desc:'1ч за 2 TON', action:'goTab(\"auctions\")'},
-  {id:'reserve', icon:'🛡', title:'Резервная цена', desc:'1 TON', action:'goTab(\"auctions\")'},
-  {id:'fastoffer', icon:'⚡', title:'Быстрый оффер', desc:'0.1 TON', action:'goTab(\"market\")'},
-  {id:'fastbid', icon:'💨', title:'Вне очереди', desc:'0.3 TON', action:'goTab(\"auctions\")'},
-  {id:'exchange', icon:'🔄', title:'Обмен валют', desc:'2% комиссия', action:'openExchange()'},
-  {id:'verify', icon:'✅', title:'Верификация', desc:'50 TON', action:'openVerify()'},
-  {id:'promo', icon:'🎟', title:'Промокод', desc:'Активируй код', action:'openPromo()'},
-  {id:'roulette', icon:'🎰', title:'Рулетка', desc:'10 TON за прокрутку', action:'openRoulette()'},
-  {id:'withdraw', icon:'📤', title:'Вывод', desc:'10-15% комиссия', action:'openWithdraw(\"TON\")'},
-  {id:'topup', icon:'💎', title:'Пополнение', desc:'Без комиссии', action:'openTopup()'},
-  {id:'theme', icon:'🎨', title:'Темы', desc:'4 оформления', action:'goTab(\"profile\")'}
-];
+let profileCover = 'winter';
 
 const RAW = `Plush Pepe|plushpepe|nft|2500|🐸
 Algorithm Cup|algorithmcup|nft|1450|🏆
@@ -608,7 +640,7 @@ function goTab(t) {
     if(t==='market'){ loadMarket(); loadIncomingOffers(); loadSalesHistory(); }
     if(t==='inventory'){ loadInventory(); loadMyListings(); loadBundles(); loadTrials(); }
     if(t==='auctions') loadAuctions();
-    if(t==='profile'){ loadTopSellers(); loadTransactions(); renderGarland(); renderMechs(); if(currentUser && (currentUser.role==='super'||currentUser.role==='moder')) renderAdmin(); }
+    if(t==='profile'){ loadTopSellers(); loadTransactions(); loadProfile(); if(currentUser && (currentUser.role==='super'||currentUser.role==='moder')) renderAdmin(); }
     window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -671,8 +703,11 @@ async function initAuth() {
 }
 function refreshProfileHeader() {
     if (!currentUser) return;
-    document.getElementById('uName').innerHTML = currentUser.username + ' ' + (currentUser.is_verified ? '<span class="badge-verif">✅ Проверен</span>' : '');
+    document.getElementById('uName').innerHTML = currentUser.username + ' ' + (currentUser.is_verified ? '<span class="badge-verif">✅</span>' : '');
     document.getElementById('uMeta').innerText = 'ID: '+currentUser.id + (currentUser.role!=='user'?' • '+currentUser.role.toUpperCase():'');
+    document.getElementById('refLink').innerText = 'https://tagenmarket.onrender.com/?ref='+currentUser.id;
+    document.getElementById('uEmoji').innerText = localStorage.getItem('frost_avatar_'+currentUser.id) || '❄';
+    document.getElementById('uAvatar').innerText = localStorage.getItem('frost_avatar_'+currentUser.id) || '❄';
 }
 function updateBalance() {
     if(!currentUser) return;
@@ -701,37 +736,259 @@ function startSSE() {
     } catch(e) { console.error('sse', e); }
 }
 
-/* ===== ИЗБРАННОЕ / УВЕДОМЛЕНИЯ ===== */
-async function loadFavorites() { if(!currentUser) return; const r = await fetch(API+'/api/favorites/'+currentUser.id); favorites = await r.json(); renderMarket(); }
-async function toggleFav(slug,e) { e.stopPropagation(); if(!currentUser) return toast('⚠️ Войдите'); await fetch(API+'/api/favorites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,slug})}); await loadFavorites(); }
-async function loadWatchlist() { if(!currentUser) return; const r = await fetch(API+'/api/watchlist/'+currentUser.id); watchlist = await r.json(); }
-async function toggleWatch(slug, e) { e.stopPropagation(); if(!currentUser) return toast('⚠️ Войдите'); await fetch(API+'/api/watchlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,slug})}); await loadWatchlist(); renderMarket(); }
-async function loadNotifications() {
+/* ===== ПРОФИЛЬ ===== */
+async function loadProfile() {
     if(!currentUser) return;
-    const r = await fetch(API+'/api/notifications/'+currentUser.id);
-    const list = await r.json();
-    const unread = list.filter(n=>!n.is_read).length;
-    const b = document.getElementById('notifBadge');
-    if(unread>0){ b.style.display='inline-block'; b.innerText=unread; } else b.style.display='none';
-    window._lastNotifs = list;
+    try {
+        const r = await fetch(API+'/api/profile/'+currentUser.id);
+        const d = await r.json();
+        if(d.error) return;
+        if(d.bio) document.getElementById('uMeta').innerText = d.bio;
+        else document.getElementById('uMeta').innerText = 'ID: '+d.id+' • NFT: '+d.nft_count+' • Продаж: '+d.sales_count;
+        if(d.avatar_emoji) { document.getElementById('uAvatar').innerText = d.avatar_emoji; document.getElementById('uEmoji').innerText = d.avatar_emoji; }
+        profileCover = d.cover_style || 'winter';
+        // Закреплённый
+        const pinBox = document.getElementById('pinnedBlock');
+        if(d.pinned) {
+            pinBox.style.display = 'block';
+            pinBox.innerHTML = `
+                <div class="pinned-card">
+                    <div class="pinned-title">📌 ЗАКРЕПЛЕНО</div>
+                    <div class="pinned-body">
+                        <div class="pinned-img">${imgTag(d.pinned.nft_slug, d.pinned.nft_emoji)}</div>
+                        <div class="pinned-info">
+                            <h4>${d.pinned.nft_name}</h4>
+                            <p>ID: ${d.pinned.id}</p>
+                        </div>
+                    </div>
+                    <div class="pinned-actions">
+                        <button class="btn-glass" style="flex:1;font-size:11px" onclick="unpinNft()">Открепить</button>
+                    </div>
+                </div>`;
+        } else {
+            pinBox.style.display = 'none';
+        }
+    } catch(e) {}
+    renderMechs();
+    loadAlerts();
+    loadCollections();
+    loadTradeOffers();
+    loadSeason();
+    loadAccounts();
 }
-async function openNotifModal() {
+function openProfileEdit() {
     if(!currentUser) return toast('⚠️ Войдите');
-    const r = await fetch(API+'/api/notifications/'+currentUser.id);
-    const list = await r.json();
-    const box = document.getElementById('notifList');
-    box.innerHTML = list.length ? list.map(n=>`
-        <div class="notif-item ${n.is_read?'':'unread'}">
-            <strong>${n.title}</strong>
-            <div class="text">${n.text||''}</div>
-            <div class="date">${fmt(n.created_at)}</div>
-        </div>`).join('') : '<div style="padding:20px;color:var(--muted)">Нет уведомлений</div>';
-    document.getElementById('notifModal').style.display='flex';
+    document.getElementById('editAvatar').value = localStorage.getItem('frost_avatar_'+currentUser.id) || '❄';
+    document.getElementById('editBio').value = '';
+    document.getElementById('profileEditModal').style.display = 'flex';
 }
-async function markNotifsRead() {
+function pickCover(c) {
+    profileCover = c;
+    document.querySelectorAll('#coverRow .cover-btn').forEach(b => b.classList.toggle('active', b.dataset.cover === c));
+}
+async function saveProfile() {
     if(!currentUser) return;
-    await fetch(API+'/api/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})});
-    loadNotifications();
+    const avatar = document.getElementById('editAvatar').value.trim() || '❄';
+    const bio = document.getElementById('editBio').value.trim();
+    await fetch(API+'/api/profile/update',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, avatar_emoji:avatar, bio, cover_style:profileCover})});
+    localStorage.setItem('frost_avatar_'+currentUser.id, avatar);
+    closeM('profileEditModal');
+    toast('✅ Профиль обновлён');
+    loadProfile(); refreshProfileHeader();
+}
+async function unpinNft() {
+    if(!currentUser) return;
+    await fetch(API+'/api/profile/unpin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})});
+    toast('📌 Откреплено'); loadProfile();
+}
+async function pinNft(slug) {
+    if(!currentUser) return toast('⚠️ Войдите');
+    const r = await fetch(API+'/api/profile/pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug})});
+    const d = await r.json();
+    if(d.error) return toast('❌ '+d.error);
+    toast('📌 Закреплено'); loadProfile();
+}
+function copyRefLink() {
+    const txt = document.getElementById('refLink').innerText;
+    navigator.clipboard.writeText(txt).then(()=>toast('📋 Ссылка скопирована'));
+}
+
+/* ===== МЕХАНИКИ ===== */
+function renderMechs() {
+    const box = document.getElementById('mechGrid'); if(!box) return;
+    const mechs = [
+        {icon:'🎰',t:'Рулетка',d:'10 TON',a:'openRoulette()'},
+        {icon:'❄',t:'Зимний кейс',d:'5 TON',a:'openWinterCase()'},
+        {icon:'⚒',t:'Крафт',d:'3 NFT + 2 TON',a:'openCraft()'},
+        {icon:'🎭',t:'Аукцион вслепую',d:'Скрытые ставки',a:'openBlind()'},
+        {icon:'🎫',t:'Сезонный пропуск',d:'50 TON',a:'openSeason()'},
+        {icon:'🎿',t:'Зимний пропуск',d:'10 TON',a:'openWeekly()'},
+        {icon:'👤',t:'Продажа аккаунта',d:'5% комиссия',a:'openAccount()'},
+        {icon:'🔄',t:'Обмен NFT',d:'1 на 1',a:'openTradeModal()'},
+        {icon:'📚',t:'Коллекции',d:'Публичные',a:'openCollectionModal()'},
+        {icon:'🔔',t:'Алерты цен',d:'Уведомления',a:'openAlertModal()'},
+        {icon:'❄',t:'Зимний пакет',d:'5 NFT',a:'openWinterBundle()'},
+        {icon:'⚡',t:'Мгновенный аукцион',d:'1 час',a:'openInstantAuction()'},
+        {icon:'🧊',t:'Ледяной аукцион',d:'TON, антиснайп',a:'openIceAuction()'},
+        {icon:'🎭',t:'Зимний аукцион',d:'Зимние NFT',a:'openWinterAuction()'},
+        {icon:'❄',t:'Снежный аукцион',d:'Только ⭐',a:'openSnowAuction()'},
+        {icon:'🧊',t:'Ледяной лот',d:'7 дней',a:'openFrozenListing()'},
+        {icon:'❄',t:'Снежная скидка',d:'10%',a:'openSnowDiscount()'},
+        {icon:'🔒',t:'Тайный покупатель',d:'1 TON',a:'openSecretBuy()'},
+        {icon:'❄',t:'Ледяная витрина',d:'0.5 TON',a:'openIceShowcase()'},
+        {icon:'🏆',t:'Рейтинги',d:'Топ продавцов',a:'openRatings()'}
+    ];
+    box.innerHTML = mechs.map(m=>`
+        <div class="mech-card">
+            <h4>${m.icon} ${m.t}</h4>
+            <p>${m.d}</p>
+            <button class="btn-glass" onclick="${m.a}">Открыть</button>
+        </div>`).join('');
+}
+function openWinterCase() {
+    if(!currentUser) return toast('⚠️ Войдите');
+    if(!confirm('Открыть Зимний кейс за 5 TON?')) return;
+    fetch(API+'/api/winter-case',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('❄ '+(d.result||'Открыт')); refreshBalance(); });
+}
+function openCraft() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('craftModal').style.display='flex'; }
+function doCraft() {
+    const slug = document.getElementById('craftSlug').value.trim();
+    if(!slug) return toast('⚠️ Slug');
+    fetch(API+'/api/craft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('craftModal'); toast('⚒ '+d.result); refreshBalance(); loadProfile(); });
+}
+function openBlind() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('blindModal').style.display='flex'; }
+function doBlindAuction() {
+    const slug = document.getElementById('blindSlug').value.trim();
+    const start = parseFloat(document.getElementById('blindStart').value);
+    const hours = parseFloat(document.getElementById('blindHours').value)||24;
+    if(!slug||!start) return toast('⚠️ Заполните');
+    fetch(API+'/api/blind-auctions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, nftSlug:slug, nftName:slug, nftEmoji:'❄', startPrice:start, hours})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('blindModal'); toast('🎭 Аукцион создан'); loadProfile(); });
+}
+function openSeason() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('seasonModal').style.display='flex'; }
+function buySeason() {
+    if(!confirm('Купить сезонный пропуск за 50 TON?')) return;
+    fetch(API+'/api/season/buy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('seasonModal'); toast('🎫 Пропуск куплен'); refreshBalance(); loadSeason(); });
+}
+function loadSeason() {
+    if(!currentUser) return;
+    fetch(API+'/api/season/'+currentUser.id).then(r=>r.json()).then(d=>{
+        const box = document.getElementById('seasonBlock');
+        if(!d.active) { box.innerHTML = '<div class="empty">Нет активного пропуска</div>'; return; }
+        box.innerHTML = `<div class="listing-item"><div><strong>🎫 Сезонный пропуск</strong><br><span style="color:var(--muted);font-size:10px">Уровень ${d.level} • XP ${d.xp} • до ${fmt(d.expires_at)}</span></div></div>`;
+    });
+}
+function openWeekly() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('weeklyModal').style.display='flex'; }
+function buyWeekly() {
+    if(!confirm('Купить зимний пропуск за 10 TON?')) return;
+    fetch(API+'/api/weekly-pass',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('weeklyModal'); toast('🎿 Пропуск куплен'); refreshBalance(); });
+}
+function openAccount() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('accountModal').style.display='flex'; }
+function doAccountList() {
+    const price = parseFloat(document.getElementById('accPrice').value);
+    if(!price) return toast('⚠️ Цена');
+    fetch(API+'/api/accounts/list',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, price})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('accountModal'); toast('👤 Аккаунт выставлен'); loadAccounts(); });
+}
+function loadAccounts() {
+    fetch(API+'/api/accounts').then(r=>r.json()).then(list=>{
+        const box = document.getElementById('accountBlock');
+        if(!list.length) { box.innerHTML = '<div class="empty">Нет аккаунтов на продажу</div>'; return; }
+        box.innerHTML = list.map(a=>`
+            <div class="listing-item">
+                <div><strong>${a.username}</strong><br><span style="color:var(--muted);font-size:10px">${a.ton_balance.toFixed(2)} TON • ${a.stars_balance.toFixed(0)} ⭐</span></div>
+                <div style="text-align:right"><span class="price">${a.price} TON</span><br>
+                    <button class="btn-buy" style="padding:4px 8px;font-size:10px;margin-top:4px" onclick="buyAccount(${a.id})">Купить</button>
+                </div>
+            </div>`).join('');
+    });
+}
+function buyAccount(id) {
+    if(!confirm('Купить аккаунт?')) return;
+    fetch(API+'/api/accounts/'+id+'/buy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({buyerId:currentUser.id})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('✅ Куплено'); refreshBalance(); loadAccounts(); });
+}
+function openTradeModal() {
+    if(!currentUser) return toast('⚠️ Войдите');
+    const to = prompt('Кому (ID):');
+    if(!to) return;
+    const my = prompt('Мой NFT slug:');
+    if(!my) return;
+    const their = prompt('Их NFT slug:');
+    if(!their) return;
+    fetch(API+'/api/trade-offers/one-to-one',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fromUser:currentUser.id, toUser:Number(to), mySlug:my, theirSlug:their})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('🔄 Предложение отправлено'); });
+}
+function openCollectionModal() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('collectionModal').style.display='flex'; }
+function createCollection() {
+    const name = document.getElementById('colName').value.trim();
+    const slugs = document.getElementById('colSlugs').value.split(',').map(s=>s.trim()).filter(Boolean);
+    const isPublic = document.getElementById('colPublic').checked;
+    if(!name||!slugs.length) return toast('⚠️ Заполните');
+    fetch(API+'/api/collections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, name, nftSlugs:slugs, isPublic})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('collectionModal'); toast('📚 Коллекция создана'); loadCollections(); });
+}
+function loadCollections() {
+    if(!currentUser) return;
+    fetch(API+'/api/collections/'+currentUser.id).then(r=>r.json()).then(list=>{
+        const box = document.getElementById('collectionsList');
+        if(!list.length) { box.innerHTML = '<div class="empty">Нет коллекций</div>'; return; }
+        box.innerHTML = list.map(c=>`<div class="listing-item"><strong>📚 ${c.name}</strong><span style="color:var(--muted);font-size:10px">${JSON.parse(c.nft_slugs).length} NFT</span></div>`).join('');
+    });
+}
+function openAlertModal() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('alertModal').style.display='flex'; }
+function createAlert() {
+    const slug = document.getElementById('alertSlug').value.trim();
+    const price = parseFloat(document.getElementById('alertPrice').value);
+    if(!slug||!price) return toast('⚠️ Заполните');
+    fetch(API+'/api/price-alerts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug, target_price:price})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('alertModal'); toast('🔔 Алерт создан'); loadAlerts(); });
+}
+function loadAlerts() {
+    if(!currentUser) return;
+    fetch(API+'/api/price-alerts/'+currentUser.id).then(r=>r.json()).then(list=>{
+        const box = document.getElementById('alertsList');
+        if(!list.length) { box.innerHTML = '<div class="empty">Нет алертов</div>'; return; }
+        box.innerHTML = list.map(a=>`<div class="listing-item"><div><strong>🔔 ${a.nft_slug}</strong></div><span class="price">${a.target_price} TON</span></div>`).join('');
+    });
+}
+function loadTradeOffers() {
+    if(!currentUser) return;
+    fetch(API+'/api/trade-offers/incoming/'+currentUser.id).then(r=>r.json()).then(list=>{
+        const box = document.getElementById('tradeOffersList');
+        if(!list.length) { box.innerHTML = '<div class="empty">Нет входящих</div>'; return; }
+        box.innerHTML = list.map(t=>`<div class="listing-item"><div><strong>🔄 Обмен #${t.id}</strong></div><div style="display:flex;gap:4px"><button class="btn-send" style="padding:4px 8px;font-size:10px" onclick="acceptTrade(${t.id})">Принять</button><button class="btn-red" style="padding:4px 8px;font-size:10px" onclick="rejectTrade(${t.id})">✕</button></div></div>`).join('');
+    });
+}
+function acceptTrade(id) {
+    fetch(API+'/api/trade-offers/'+id+'/accept',{method:'POST'}).then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('✅ Обмен'); loadTradeOffers(); });
+}
+function rejectTrade(id) {
+    fetch(API+'/api/trade-offers/'+id+'/reject',{method:'POST'}).then(r=>r.json()).then(d=>{ toast('❌ Отклонён'); loadTradeOffers(); });
+}
+function openWinterBundle() {
+    if(!currentUser) return toast('⚠️ Войдите');
+    const slugs = prompt('Slugs через запятую (мин. 5):');
+    if(!slugs) return;
+    fetch(API+'/api/bundles/winter',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, items:slugs.split(',').map(s=>s.trim())})})
+        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('❄ Пакет создан'); loadInventory(); });
+}
+function openInstantAuction() { if(!currentUser) return toast('⚠️ Войдите'); toast('⚡ Используйте кнопку «Аукцион» в инвентаре с флагом «Срочный»'); }
+function openIceAuction() { if(!currentUser) return toast('⚠️ Войдите'); toast('🧊 Используйте кнопку «Аукцион» в инвентаре'); }
+function openWinterAuction() { if(!currentUser) return toast('⚠️ Войдите'); toast('🎭 Используйте кнопку «Аукцион» в инвентаре'); }
+function openSnowAuction() { if(!currentUser) return toast('⚠️ Войдите'); toast('❄ Используйте кнопку «Аукцион» в инвентаре'); }
+function openFrozenListing() { if(!currentUser) return toast('⚠️ Войдите'); toast('🧊 Используйте кнопку «Заморозить» у лота'); }
+function openSnowDiscount() { if(!currentUser) return toast('⚠️ Войдите'); toast('❄ Скидка доступна в меню лота'); }
+function openSecretBuy() { if(!currentUser) return toast('⚠️ Войдите'); toast('🔒 Анонимная покупка доступна в меню лота'); }
+function openIceShowcase() { if(!currentUser) return toast('⚠️ Войдите'); toast('❄ Ледяная витрина доступна в меню лота'); }
+function openRatings() {
+    fetch(API+'/api/ratings/sellers').then(r=>r.json()).then(list=>{
+        alert('🏆 Топ продавцов:\n' + list.map((s,i)=>`${i+1}. ${s.username} — ${s.c} продаж`).join('\n'));
+    });
 }
 
 /* ===== ИНВЕНТАРЬ ===== */
@@ -757,6 +1014,7 @@ async function loadInventory() {
             </div>
             <div class="row">
                 <button class="btn-buy" onclick='doEvaluate(${JSON.stringify(i)})'>Оценка (0.2)</button>
+                <button class="btn-glass" onclick="pinNft('${i.nft_slug}')">📌</button>
             </div>
         </div>`).join('');
 }
@@ -813,12 +1071,6 @@ async function loadTransactions() {
 }
 
 /* ===== РЫНОК ===== */
-function rarityBadge(ton) {
-    if(ton>=500) return '<span style="background:#5a1f1f;color:#ff9b9b;font-size:9px;padding:2px 5px;border-radius:4px">Legendary</span>';
-    if(ton>=50) return '<span style="background:#5a3a1f;color:var(--gold);font-size:9px;padding:2px 5px;border-radius:4px">Epic</span>';
-    if(ton>=15) return '<span style="background:#1f4678;color:var(--blue);font-size:9px;padding:2px 5px;border-radius:4px">Rare</span>';
-    return '';
-}
 async function loadMarket() {
     const g = document.getElementById('marketGrid');
     g.innerHTML = '<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>';
@@ -917,7 +1169,7 @@ async function submitReview() {
     closeM('reviewModal'); toast('✅ Отзыв добавлен');
 }
 
-/* ===== ВЫСТАВЛЕНИЕ / АУКЦИОНЫ / ОФФЕРЫ ===== */
+/* ===== ЛОТЫ / АУКЦИОНЫ ===== */
 function openList(item) {
     if(!currentUser) return toast('⚠️ Войдите');
     curListingItem = item;
@@ -1065,16 +1317,17 @@ async function rejectOffer(id) {
     toast('❌ Отклонён'); loadIncomingOffers();
 }
 
-/* ===== КОШЕЛЁК / ВЫВОД / ОБМЕН ===== */
+/* ===== КОШЕЛЁК ===== */
 function openTopup() {
     document.getElementById('adminContactBox').innerHTML = `💬 <b>Для пополнения напишите админу:</b><br><a href="https://t.me/${ADMIN_CONTACT.replace('@','')}" target="_blank" style="color:var(--gold);font-weight:700">${ADMIN_CONTACT}</a>`;
     document.getElementById('topupModal').style.display='flex';
 }
 function openWithdraw(currency) {
+    if(!currentUser) return toast('⚠️ Войдите');
     wdCurrency = currency;
     document.getElementById('wdAmount').value='';
-    const bal = currentUser ? (currency==='TON'?currentUser.ton_balance:currentUser.stars_balance) : 0;
-    document.getElementById('wdSub').innerHTML = `Доступно: <b>${bal.toFixed(2)} ${currency}</b><br><span style="color:var(--gold);font-size:11px">Комиссия: 10% (3 дня) / 15% (срочно 1ч). Средства спишутся сразу.</span>`;
+    const bal = currency==='TON'?currentUser.ton_balance:currentUser.stars_balance;
+    document.getElementById('wdSub').innerHTML = `Доступно: <b>${bal.toFixed(2)} ${currency}</b><br><span style="color:var(--gold);font-size:11px">Комиссия: 10% (3 дня) / 15% (срочно 1ч).</span>`;
     document.getElementById('wdTarget').placeholder = currency==='TON'?'Адрес TON':'@username';
     document.getElementById('wdTarget').value = '';
     document.getElementById('wdUrgent').checked = false;
@@ -1090,7 +1343,7 @@ async function doWithdraw() {
     const feePct = urgent ? 15 : 10;
     const fee = +(net*feePct/100).toFixed(2);
     const total = +(net+fee).toFixed(2);
-    if(!confirm(`Вывести ${net} ${wdCurrency} на ${t}?\nКомиссия ${feePct}%: ${fee}\nСпишется сразу: ${total}`)) return;
+    if(!confirm(`Вывести ${net} ${wdCurrency}?\nКомиссия ${feePct}%: ${fee}\nСпишется: ${total}`)) return;
     const r = await fetch(API+'/api/withdraw/funds',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,currency:wdCurrency,amount:net,target:t,urgent})});
     const d = await r.json();
     if(d.error) return toast('❌ '+d.error);
@@ -1099,7 +1352,7 @@ async function doWithdraw() {
 function openWdNft(item) {
     if(!currentUser) return toast('⚠️ Войдите');
     wdNftItem = item;
-    document.getElementById('wdNftSub').innerText = item.nft_name+' ('+item.nft_emoji+'). Комиссия 10% от оценки. NFT спишется сразу.';
+    document.getElementById('wdNftSub').innerText = item.nft_name+' ('+item.nft_emoji+'). Комиссия 10% от оценки.';
     document.getElementById('wdNftTarget').value = '';
     document.getElementById('wdNftModal').style.display='flex';
 }
@@ -1110,11 +1363,10 @@ async function doWithdrawNft() {
     const r = await fetch(API+'/api/withdraw/nft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,slug:wdNftItem.nft_slug,name:wdNftItem.nft_name,emoji:wdNftItem.nft_emoji,target:t})});
     const d = await r.json();
     if(d.error) return toast('❌ '+d.error);
-    closeM('wdNftModal'); toast('📤 Заявка отправлена (fee '+ (d.fee||0) +')'); await refreshBalance(); await loadInventory(); loadTransactions();
+    closeM('wdNftModal'); toast('📤 Заявка отправлена'); await refreshBalance(); await loadInventory();
 }
-function openExchange() { document.getElementById('exAmount').value=''; document.getElementById('exchangeModal').style.display='flex'; }
+function openExchange() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('exAmount').value=''; document.getElementById('exchangeModal').style.display='flex'; }
 async function doExchange() {
-    if(!currentUser) return toast('⚠️ Войдите');
     const from = document.getElementById('exFrom').value;
     const amount = parseFloat(document.getElementById('exAmount').value);
     if(!amount||amount<=0) return toast('⚠️ Сумма');
@@ -1139,9 +1391,8 @@ async function doEvaluate(item) {
 }
 
 /* ===== РУЛЕТКА / ВЕРИФИКАЦИЯ / ПРОМО ===== */
-function openRoulette() { document.getElementById('rouletteResult').innerText = 'Нажмите «Крутить»'; document.getElementById('rouletteModal').style.display='flex'; }
+function openRoulette() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('rouletteResult').innerText = 'Нажмите «Крутить»'; document.getElementById('rouletteModal').style.display='flex'; }
 async function spinRoulette() {
-    if(!currentUser) return toast('⚠️ Войдите');
     const btn = document.getElementById('rouletteBtn');
     const res = document.getElementById('rouletteResult');
     btn.disabled = true; btn.classList.add('spin-anim'); res.innerText = '...';
@@ -1172,79 +1423,39 @@ async function doRedeemPromo() {
     closeM('promoModal'); toast('✅ +'+d.amount+' '+d.currency); await refreshBalance(); loadTransactions();
 }
 
-/* ===== НОВЫЕ МЕХАНИКИ ===== */
-function renderMechs() {
-    const box = document.getElementById('mechGrid'); if(!box) return;
-    box.innerHTML = MECHS.map(m=>`
-        <div class="mech-card">
-            <h4>${m.icon} ${m.title}</h4>
-            <p>${m.desc}</p>
-            <button class="btn-glass" onclick="${m.action}">Открыть</button>
-        </div>`).join('');
+/* ===== УВЕДОМЛЕНИЯ ===== */
+async function loadNotifications() {
+    if(!currentUser) return;
+    const r = await fetch(API+'/api/notifications/'+currentUser.id);
+    const list = await r.json();
+    const unread = list.filter(n=>!n.is_read).length;
+    const b = document.getElementById('notifBadge');
+    if(unread>0){ b.style.display='inline-block'; b.innerText=unread; } else b.style.display='none';
 }
-async function claimSnowBonus() {
+async function openNotifModal() {
     if(!currentUser) return toast('⚠️ Войдите');
-    const key = 'frost_bonus_'+currentUser.id;
-    const last = localStorage.getItem(key);
-    const now = Date.now();
-    if(last && now - Number(last) < 20*60*60*1000) return toast('⏳ Бонус уже получен сегодня');
-    localStorage.setItem(key, String(now));
-    toast('🎁 Снежный бонус получен! +1 TON активности');
+    const r = await fetch(API+'/api/notifications/'+currentUser.id);
+    const list = await r.json();
+    const box = document.getElementById('notifList');
+    box.innerHTML = list.length ? list.map(n=>`
+        <div class="notif-item ${n.is_read?'':'unread'}">
+            <strong>${n.title}</strong>
+            <div class="text">${n.text||''}</div>
+            <div class="date">${fmt(n.created_at)}</div>
+        </div>`).join('') : '<div style="padding:20px;color:var(--muted)">Нет уведомлений</div>';
+    document.getElementById('notifModal').style.display='flex';
 }
-async function claimStreak() {
-    if(!currentUser) return toast('⚠️ Войдите');
-    const key = 'frost_streak_'+currentUser.id;
-    const days = JSON.parse(localStorage.getItem(key) || '[]');
-    const today = new Date().toDateString();
-    if(!days.includes(today)) days.push(today);
-    localStorage.setItem(key, JSON.stringify(days.slice(-5)));
-    if(days.length >= 5) toast('🔥 Серия 5 дней! +5 ⭐');
-    else toast('🔥 День '+days.length+'/5');
+async function markNotifsRead() {
+    if(!currentUser) return;
+    await fetch(API+'/api/notifications/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})});
+    loadNotifications();
 }
-async function openWinterCase() {
-    if(!currentUser) return toast('⚠️ Войдите');
-    if(currentUser.ton_balance < 5) return toast('❌ Нужно 5 TON');
-    if(!confirm('Открыть Зимний кейс за 5 TON?')) return;
-    const r = await fetch(API+'/api/winter-case',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})});
-    const d = await r.json();
-    if(d.error) return toast('❌ '+d.error);
-    toast('❄ '+(d.result||'Кейс открыт')); await refreshBalance();
-}
-function renderQuests() {
-    const box = document.getElementById('mechGrid'); if(!box) return;
-    const qs = [
-        {t:'Купить 1 лот', r:'+2 ⭐', done:false},
-        {t:'Выставить 1 лот', r:'+3 ⭐', done:false},
-        {t:'Сделать ставку', r:'+1 ⭐', done:false}
-    ];
-    box.innerHTML = qs.map(q=>`<div class="quest-row ${q.done?'done':''}"><span>${q.t}</span><span class="reward">${q.r}</span></div>`).join('');
-    toast('📋 Квесты на сегодня');
-}
-function openLottery() {
-    if(!currentUser) return toast('⚠️ Войдите');
-    const tickets = Number(localStorage.getItem('frost_tickets_'+currentUser.id) || '0');
-    document.getElementById('mechGrid').innerHTML = `
-        <div class="lottery-box">
-            <h4>🎟 Лотерея</h4>
-            <p>Билет за активность. Розыгрыш каждый день.</p>
-            <div class="lottery-tickets">Билетов: ${tickets}</div>
-            <button class="btn-primary" onclick="buyLotteryTicket()">Купить билет (2 TON)</button>
-        </div>`;
-}
-async function buyLotteryTicket() {
-    if(!currentUser) return toast('⚠️ Войдите');
-    if(currentUser.ton_balance < 2) return toast('❌ Нужно 2 TON');
-    const key = 'frost_tickets_'+currentUser.id;
-    const tickets = Number(localStorage.getItem(key) || '0') + 1;
-    localStorage.setItem(key, String(tickets));
-    toast('🎟 Билет куплен! Всего: '+tickets);
-    openLottery();
-}
-function renderGarland() {
-    const box = document.getElementById('garland'); if(!box) return;
-    const dots = ['reg','sale','buy','auc','roulette','verify','promo'];
-    box.innerHTML = dots.map(d=>`<div class="garland-dot ${currentUser?'on':''}" title="${d}"></div>`).join('');
-}
+
+/* ===== ИЗБРАННОЕ ===== */
+async function loadFavorites() { if(!currentUser) return; const r = await fetch(API+'/api/favorites/'+currentUser.id); favorites = await r.json(); renderMarket(); }
+async function toggleFav(slug,e) { e.stopPropagation(); if(!currentUser) return toast('⚠️ Войдите'); await fetch(API+'/api/favorites',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,slug})}); await loadFavorites(); }
+async function loadWatchlist() { if(!currentUser) return; const r = await fetch(API+'/api/watchlist/'+currentUser.id); watchlist = await r.json(); }
+async function toggleWatch(slug, e) { e.stopPropagation(); if(!currentUser) return toast('⚠️ Войдите'); await fetch(API+'/api/watchlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id,slug})}); await loadWatchlist(); renderMarket(); }
 
 /* ===== ТОП / ИСТОРИЯ ===== */
 async function loadTopSellers() {
@@ -1271,16 +1482,14 @@ async function renderAdmin() {
     if(!currentUser || (currentUser.role!=='super' && currentUser.role!=='moder')) return;
     document.getElementById('adminSection').style.display='block';
     const id = currentUser.id;
-    const [stats, users, logs, list, aucs, wds, roulette, fin, rich, guar] = await Promise.all([
+    const [stats, users, logs, list, aucs, wds, fin, guar] = await Promise.all([
         fetch(API+'/api/admin/stats?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/users?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/logs?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/listings?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/auctions?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/withdrawals?adminId='+id).then(r=>r.json()),
-        fetch(API+'/api/admin/roulette/spins?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/finance?adminId='+id).then(r=>r.json()),
-        fetch(API+'/api/admin/rich-users?adminId='+id).then(r=>r.json()),
         fetch(API+'/api/admin/guarantees?adminId='+id).then(r=>r.json())
     ]);
     allUsers = users || [];
@@ -1295,15 +1504,13 @@ async function renderAdmin() {
     renderAdminUsers();
     document.getElementById('adminWithdrawalsList').innerHTML = wds.length ? wds.map(w=>{
         let badge = w.type==='NFT'?'<span class="wd-badge wd-nft">NFT</span>':(w.currency==='TON'?'<span class="wd-badge wd-ton">TON</span>':'<span class="wd-badge wd-stars">STARS</span>');
-        const label = w.type==='NFT' ? `${w.nft_emoji} ${w.nft_name} → ${w.target}` + (w.fee?` <span style="color:var(--gold)">(fee ${w.fee})</span>`:'') : `${w.amount_net ?? w.amount} ${w.currency} → ${w.target}` + (w.fee ? ` <span style="color:var(--gold)">(fee ${w.fee})</span>` : '');
+        const label = w.type==='NFT' ? `${w.nft_emoji} ${w.nft_name} → ${w.target}` : `${w.amount_net ?? w.amount} ${w.currency} → ${w.target}`;
         return `<div class="listing-item"><div>${w.urgent?'⚡':''} ${badge} <strong>${w.username}</strong><br><span style="color:var(--muted);font-size:10px">${label}</span></div><div style="display:flex;gap:4px"><button class="btn-send" style="padding:4px 8px;font-size:10px" onclick="adminApproveWd(${w.id})">ОК</button><button class="btn-red" style="padding:4px 8px;font-size:10px" onclick="adminRejectWd(${w.id})">✕</button></div></div>`;
     }).join('') : '<div class="empty">Нет заявок</div>';
     document.getElementById('adminListingsList').innerHTML = list.length ? list.map(l=>`
         <div class="listing-item"><div><strong>${l.nft_emoji} ${l.nft_name}</strong><br><span style="color:var(--muted);font-size:10px">${l.seller_name} • ${l.price} ${l.currency}</span></div><button class="btn-glass" style="padding:4px 8px;font-size:10px" onclick="adminCancelListing(${l.id})">Снять</button></div>`).join('') : '<div class="empty">Нет лотов</div>';
     document.getElementById('adminAuctionsList').innerHTML = aucs.length ? aucs.map(a=>`
         <div class="listing-item"><div><strong>${a.nft_emoji} ${a.nft_name}</strong><br><span style="color:var(--muted);font-size:10px">${a.seller_name} • ${a.current_bid} ${a.currency}</span></div>${currentUser.role==='super'?`<button class="btn-glass" style="padding:4px 8px;font-size:10px" onclick="adminCancelAuction(${a.id})">Снять</button>`:''}</div>`).join('') : '<div class="empty">Нет аукционов</div>';
-    document.getElementById('adminRouletteList').innerHTML = roulette.length ? roulette.map(r=>`
-        <div class="listing-item"><div><strong>${r.username||'—'}</strong><br><span style="color:var(--muted);font-size:10px">${r.pool==='owner'?'👑 ':'👤 '}${fmt(r.created_at)}</span></div><span class="price">${r.cost} → ${r.prize} TON</span></div>`).join('') : '<div class="empty">Нет прокруток</div>';
     document.getElementById('adminFinanceList').innerHTML = `
         <div class="listing-item"><strong>💎 TON у юзеров</strong><span class="price">${fin.totalTon.toFixed(2)}</span></div>
         <div class="listing-item"><strong>⭐ Stars у юзеров</strong><span class="price">${fin.totalStars.toFixed(0)}</span></div>
@@ -1315,12 +1522,10 @@ async function renderAdmin() {
         <div class="listing-item"><strong>📤 Комиссия с выводов Stars</strong><span class="price">${fin.withdrawFeesStars.toFixed(0)}</span></div>
         <div class="listing-item"><strong>🎰 Прибыль с рулетки</strong><span class="price">${fin.rouletteProfit.toFixed(2)} TON</span></div>
     `;
-    document.getElementById('adminRichList').innerHTML = rich.length ? rich.map((u,i)=>`
-        <div class="listing-item"><div><strong>#${i+1} ${u.username}</strong> ${roleBadge(u.role)}</div><span class="price">${u.ton_balance.toFixed(2)} 💎 • ${u.stars_balance.toFixed(0)} ⭐</span></div>`).join('') : '<div class="empty">Пусто</div>';
     document.getElementById('adminGuaranteesList').innerHTML = guar.length ? guar.map(g=>`
         <div class="listing-item"><div><strong>${g.nft_emoji||''} ${g.nft_name||'—'}</strong><br><span style="color:var(--muted);font-size:10px">${g.buyer_name} → ${g.seller_name} • ${g.price} ${g.currency} (fee ${g.fee})</span></div><div style="display:flex;gap:4px"><button class="btn-send" style="padding:4px 8px;font-size:10px" onclick="adminGuaranteeComplete(${g.id})">Завершить</button><button class="btn-red" style="padding:4px 8px;font-size:10px" onclick="adminGuaranteeCancel(${g.id})">Отменить</button></div></div>`).join('') : '<div class="empty">Нет заявок</div>';
     document.getElementById('adminLogsList').innerHTML = logs.length ? logs.map(l=>`
-        <div class="log-row"><span style="color:var(--blue)">${l.username||'—'}</span><span>${l.role||''}</span><span>${l.action}</span><span style="color:var(--muted)">${l.details||''}</span><span style="color:var(--muted);font-size:9px">${l.ip||''}</span></div>`).join('') : '<div class="empty">Нет логов</div>';
+        <div class="log-row"><span style="color:var(--blue)">${l.username||'—'}</span><span>${l.role||''}</span><span>${l.action}</span><span style="color:var(--muted)">${l.details||''}</span></div>`).join('') : '<div class="empty">Нет логов</div>';
 }
 function renderAdminUsers() {
     const q = (document.getElementById('adminSearch').value||'').toLowerCase().trim();
@@ -1350,12 +1555,6 @@ async function adminBalance() { const userId = Number(document.getElementById('b
 async function exportLogs() { const r = await fetch(API+'/api/admin/logs?adminId='+currentUser.id); const logs = await r.json(); const blob = new Blob([JSON.stringify(logs, null, 2)], {type:'application/json'}); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'frost_logs.json'; a.click(); toast('📥 Логи'); }
 async function adminGuaranteeComplete(id) { const r = await fetch(API+'/api/admin/guarantees/'+id+'/complete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); toast('✅ Гарант завершён'); await renderAdmin(); }
 async function adminGuaranteeCancel(id) { const r = await fetch(API+'/api/admin/guarantees/'+id+'/cancel',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); toast('❌ Гарант отменён'); await renderAdmin(); }
-function openBroadcast() { document.getElementById('bcTitle').value=''; document.getElementById('bcText').value=''; document.getElementById('broadcastModal').style.display='flex'; }
-async function doBroadcast() { const title = document.getElementById('bcTitle').value.trim(); const text = document.getElementById('bcText').value.trim(); if(!title||!text) return toast('⚠️ Заполните'); const r = await fetch(API+'/api/admin/broadcast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id,title,text})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); closeM('broadcastModal'); toast('📢 Отправлено: '+d.sent); }
-function openMassBalance() { document.getElementById('mbAmount').value=''; document.getElementById('massBalanceModal').style.display='flex'; }
-async function doMassBalance() { const amount = parseFloat(document.getElementById('mbAmount').value); const currency = document.getElementById('mbCurrency').value; if(!amount||isNaN(amount)) return toast('⚠️ Сумма'); const r = await fetch(API+'/api/admin/mass-balance',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id,amount,currency})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); closeM('massBalanceModal'); toast('💰 Начислено всем'); await renderAdmin(); }
-function openMassGiveNft() { document.getElementById('mgnNft').innerHTML = gifts.map(g=>`<option value="${g.slug}|${g.name}|${g.emoji}">${g.emoji} ${g.name}</option>`).join(''); document.getElementById('massGiveNftModal').style.display='flex'; }
-async function doMassGiveNft() { const [slug,name,emoji] = document.getElementById('mgnNft').value.split('|'); const r = await fetch(API+'/api/admin/mass-give-nft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id,slug,name,emoji})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); closeM('massGiveNftModal'); toast('🎁 Выдано: '+d.sent); }
 function openPromoAdmin() { document.getElementById('paCode').value=''; document.getElementById('paAmount').value=''; document.getElementById('paMax').value=1; document.getElementById('paHours').value=0; document.getElementById('promoAdminModal').style.display='flex'; }
 async function doCreatePromo() { const code = document.getElementById('paCode').value.trim(); const currency = document.getElementById('paCurrency').value; const amount = parseFloat(document.getElementById('paAmount').value); const max = parseInt(document.getElementById('paMax').value)||1; const hours = parseInt(document.getElementById('paHours').value)||0; if(!code||!amount) return toast('⚠️ Заполните'); const r = await fetch(API+'/api/admin/promo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({adminId:currentUser.id,code,currency,amount,max_uses:max,expires_hours:hours})}); const d = await r.json(); if(d.error) return toast('❌ '+d.error); closeM('promoAdminModal'); toast('🎟 Создан'); }
 
