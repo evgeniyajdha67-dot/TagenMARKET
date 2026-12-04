@@ -12,8 +12,8 @@ app.use(express.json({ limit: '1mb' }));
 
 const SUPER_ADMIN = 'tagen';
 const SALT_ROUNDS = 12;
-const SELL_TON_TO_STARS = 10;    // 1 TON = 10 ⭐
-const BUY_TON_FOR_STARS = 20;    // 20 ⭐ = 1 TON
+const SELL_TON_TO_STARS = 10;
+const BUY_TON_FOR_STARS = 20;
 const EXCHANGE_FEE_PCT = 2;
 
 const FEE_SALE = 10;
@@ -94,6 +94,15 @@ function addTx(userId, type, currency, amount, meta) {
 }
 function ip(req) { return req.headers['x-forwarded-for']?.split(',')[0]?.trim() || req.socket?.remoteAddress || null; }
 function countActiveListings(userId) { return db.prepare("SELECT COUNT(*) as c FROM listings WHERE seller_id = ? AND status = 'active'").get(userId).c; }
+
+function addQuestProgress(userId, code, amount = 1) {
+    try {
+        const day = new Date().toISOString().slice(0,10);
+        const ex = db.prepare('SELECT * FROM quest_progress WHERE user_id = ? AND code = ? AND day = ?').get(userId, code, day);
+        if (ex) db.prepare('UPDATE quest_progress SET progress = progress + ? WHERE id = ?').run(amount, ex.id);
+        else db.prepare('INSERT INTO quest_progress (user_id, code, progress, target, day) VALUES (?,?,?,?,?)').run(userId, code, amount, 5, day);
+    } catch(e) { console.error('addQuestProgress', e); }
+}
 
 app.get('/', (req, res) => res.sendFile(__dirname + '/index.html'));
 app.get('/health', (req, res) => {
@@ -228,6 +237,7 @@ app.post('/api/listings', (req, res) => {
         if (already) return res.status(400).json({ error: 'Уже выставлен' });
         db.prepare('INSERT INTO listings (seller_id, nft_slug, nft_name, nft_emoji, price, currency) VALUES (?,?,?,?,?,?)').run(userId, nft_slug, nft_name, nft_emoji, price, currency || 'TON');
         db.prepare('DELETE FROM inventory WHERE id = ?').run(item.id);
+        addQuestProgress(userId, 'sell');
         logAction(userId, 'listing', `${nft_name} за ${price} ${currency}`, ip(req));
         res.json({ success: true });
     } catch(e) { console.error('listing', e); res.status(500).json({ error: 'Ошибка' }); }
@@ -334,6 +344,7 @@ app.post('/api/listings/:id/buy', (req, res) => {
             addTx(buyerId, 'purchase', l.currency, -buyerPays, { nft: l.nft_name });
         });
         trx();
+        addQuestProgress(buyerId, 'buy');
         notify(l.seller_id, '💰 Продажа', `${l.nft_name} за ${l.price} ${l.currency}`);
         notify(buyerId, '✅ Покупка', l.nft_name);
         logAction(buyerId, 'buy', `${l.nft_name} ${l.price} ${l.currency}`, ip(req));
@@ -411,6 +422,7 @@ app.post('/api/offers/:id/accept', (req, res) => {
             addTx(o.buyer_id, 'purchase', o.currency, -o.price, { nft: l.nft_name, via: 'offer' });
         });
         trx();
+        addQuestProgress(o.buyer_id, 'buy');
         notify(sellerId, '✅ Оффер принят', l.nft_name);
         notify(o.buyer_id, '✅ Оффер принят', l.nft_name);
         res.json({ success: true });
@@ -542,6 +554,7 @@ app.post('/api/auctions/:id/bid', (req, res) => {
             if (a.end_time - Date.now() < 5 * 60 * 1000) { db.prepare('UPDATE auctions SET end_time = end_time + ? WHERE id = ?').run(5*60*1000, a.id); }
         });
         trx();
+        addQuestProgress(bidderId, 'bid');
         notify(a.seller_id, '💸 Новая ставка', `${a.nft_name} — ${amount} ${a.currency}`);
         res.json({ success: true });
     } catch(e) { console.error('bid', e); res.status(500).json({ error: 'Ошибка' }); }
@@ -1110,6 +1123,7 @@ app.post('/api/winter-case', (req, res) => {
             addTx(userId, 'winter_case', 'TON', -COST, { prize: label });
         });
         trx();
+        addQuestProgress(userId, 'case');
         res.json({ success: true, result: label });
     } catch(e) { console.error('winter_case', e); res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -1154,6 +1168,8 @@ app.post('/api/trade-offers/:id/accept', (req, res) => {
             db.prepare("UPDATE trade_offers SET status = 'accepted' WHERE id = ?").run(o.id);
         });
         trx();
+        addQuestProgress(o.to_user, 'trade');
+        addQuestProgress(o.from_user, 'trade');
         notify(o.from_user, '✅ Обмен принят', '');
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
@@ -1243,6 +1259,7 @@ app.post('/api/craft', (req, res) => {
             addTx(userId, 'craft', 'TON', -2, { out });
         });
         trx();
+        addQuestProgress(userId, 'craft');
         res.json({ success: true, result: out });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -1277,6 +1294,10 @@ app.post('/api/season/quest', (req, res) => {
         db.prepare('UPDATE season_passes SET xp = ?, level = ? WHERE user_id = ?').run(newXp, newLevel, userId);
         res.json({ success: true, xp: newXp, level: newLevel });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+app.get('/api/quests/:userId', (req, res) => {
+    const day = new Date().toISOString().slice(0,10);
+    res.json(db.prepare('SELECT * FROM quest_progress WHERE user_id = ? AND day = ?').all(req.params.userId, day));
 });
 
 // Продажа аккаунта
