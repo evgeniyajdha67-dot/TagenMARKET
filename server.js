@@ -795,11 +795,9 @@ app.get('/api/admin/stats', (req, res) => {
     const listings = db.prepare("SELECT COUNT(*) as c FROM listings WHERE status = 'active'").get().c;
     const auctions = db.prepare("SELECT COUNT(*) as c FROM auctions WHERE status = 'active'").get().c;
     const sales = db.prepare('SELECT COUNT(*) as c, COALESCE(SUM(price),0) as vol FROM sales_history').get();
-    const salesTon = db.prepare("SELECT COALESCE(SUM(price),0) as v FROM sales_history WHERE currency='TON'").get().v;
-    const salesStars = db.prepare("SELECT COALESCE(SUM(price),0) as v FROM sales_history WHERE currency='STARS'").get().v;
     const pendingWithdrawals = db.prepare("SELECT COUNT(*) as c FROM withdrawals WHERE status='pending'").get().c;
     const fees = db.prepare("SELECT COALESCE(SUM(fee),0) as v FROM sales_history").get().v;
-    res.json({ users, listings, auctions, sales: sales.c, volume: sales.vol, salesTon, salesStars, pendingWithdrawals, fees });
+    res.json({ users, listings, auctions, sales: sales.c, volume: sales.vol, pendingWithdrawals, fees });
 });
 app.get('/api/admin/logs', (req, res) => { if (!isAdmin(req.query.adminId)) return res.status(403).json({ error: 'Нет доступа' }); res.json(db.prepare(`SELECT l.*, u.username FROM logs l LEFT JOIN users u ON l.user_id = u.id ORDER BY l.id DESC LIMIT 200`).all()); });
 app.get('/api/admin/listings', (req, res) => { if (!isAdmin(req.query.adminId)) return res.status(403).json({ error: 'Нет доступа' }); res.json(db.prepare(`SELECT l.*, u.username as seller_name FROM listings l JOIN users u ON l.seller_id = u.id WHERE l.status = 'active' ORDER BY l.id DESC`).all()); });
@@ -1038,16 +1036,17 @@ app.post('/api/admin/mass-give-nft', (req, res) => {
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 
-// ================== НОВЫЕ МЕХАНИКИ (40+) ==================
+// ================== НОВЫЕ МЕХАНИКИ ==================
 
 // Профиль
 app.get('/api/profile/:userId', (req, res) => {
     const u = getUser(req.params.userId);
     if (!u) return res.status(404).json({ error: 'Нет' });
     const pinned = u.pinned_nft_slug ? db.prepare('SELECT * FROM inventory WHERE user_id = ? AND nft_slug = ?').get(u.id, u.pinned_nft_slug) : null;
+    const pinnedList = db.prepare('SELECT * FROM pinned_nfts WHERE user_id = ? ORDER BY id ASC LIMIT 5').all(u.id);
     const nftCount = db.prepare('SELECT COUNT(*) as c FROM inventory WHERE user_id = ?').get(u.id).c;
     const salesCount = db.prepare('SELECT COUNT(*) as c FROM sales_history WHERE seller_id = ?').get(u.id).c;
-    res.json({ id: u.id, username: u.username, bio: u.bio || '', avatar_emoji: u.avatar_emoji || '❄', cover_style: u.cover_style || 'winter', is_verified: u.is_verified, role: u.role, ton_balance: u.ton_balance, stars_balance: u.stars_balance, nft_count: nftCount, sales_count: salesCount, pinned });
+    res.json({ id: u.id, username: u.username, bio: u.bio || '', avatar_emoji: u.avatar_emoji || '❄', cover_style: u.cover_style || 'winter', is_verified: u.is_verified, role: u.role, ton_balance: u.ton_balance, stars_balance: u.stars_balance, nft_count: nftCount, sales_count: salesCount, pinned, pinned_list: pinnedList });
 });
 app.post('/api/profile/update', (req, res) => {
     try {
@@ -1066,13 +1065,21 @@ app.post('/api/profile/pin', (req, res) => {
         const { userId, slug } = req.body;
         const item = db.prepare('SELECT * FROM inventory WHERE user_id = ? AND nft_slug = ?').get(userId, slug);
         if (!item) return res.status(400).json({ error: 'NFT не в инвентаре' });
-        db.prepare('UPDATE users SET pinned_nft_slug = ? WHERE id = ?').run(slug, userId);
+        const count = db.prepare('SELECT COUNT(*) as c FROM pinned_nfts WHERE user_id = ?').get(userId).c;
+        if (count >= 5) return res.status(400).json({ error: 'Макс. 5 закреплённых' });
+        const ex = db.prepare('SELECT id FROM pinned_nfts WHERE user_id = ? AND nft_slug = ?').get(userId, slug);
+        if (ex) return res.status(400).json({ error: 'Уже закреплён' });
+        db.prepare('INSERT INTO pinned_nfts (user_id, nft_slug, nft_name, nft_emoji) VALUES (?,?,?,?)').run(userId, slug, item.nft_name, item.nft_emoji);
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.post('/api/profile/unpin', (req, res) => {
-    try { db.prepare('UPDATE users SET pinned_nft_slug = NULL WHERE id = ?').run(req.body.userId); res.json({ success: true }); }
-    catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+    try {
+        const { userId, slug } = req.body;
+        if (slug) db.prepare('DELETE FROM pinned_nfts WHERE user_id = ? AND nft_slug = ?').run(userId, slug);
+        else db.prepare('DELETE FROM pinned_nfts WHERE user_id = ?').run(userId);
+        res.json({ success: true });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.get('/api/profile/:userId/history', (req, res) => {
     res.json(db.prepare(`SELECT s.*, su.username as seller_name, bu.username as buyer_name FROM sales_history s LEFT JOIN users su ON s.seller_id = su.id LEFT JOIN users bu ON s.buyer_id = bu.id WHERE s.seller_id = ? OR s.buyer_id = ? ORDER BY s.id DESC LIMIT 50`).all(req.params.userId, req.params.userId));
@@ -1260,12 +1267,16 @@ app.get('/api/season/:userId', (req, res) => {
     res.json({ active: true, xp: p.xp, level: p.level, expires_at: p.expires_at });
 });
 app.post('/api/season/quest', (req, res) => {
-    const { userId, code } = req.body;
-    const day = new Date().toISOString().slice(0,10);
-    const ex = db.prepare('SELECT * FROM season_quests WHERE user_id = ? AND code = ? AND day = ?').get(userId, code, day);
-    if (ex) { db.prepare('UPDATE season_quests SET progress = progress + 1 WHERE id = ?').run(ex.id); }
-    else { db.prepare('INSERT INTO season_quests (user_id, code, progress, target, day) VALUES (?,?,?,?,?)').run(userId, code, 1, 1, day); }
-    res.json({ success: true });
+    try {
+        const { userId, code, xp } = req.body;
+        const p = db.prepare('SELECT * FROM season_passes WHERE user_id = ? AND expires_at > ?').get(userId, Date.now());
+        if (!p) return res.status(400).json({ error: 'Нет пропуска' });
+        const addXp = Number(xp) || 20;
+        const newXp = (p.xp || 0) + addXp;
+        const newLevel = Math.min(10, Math.floor(newXp / 100) + 1);
+        db.prepare('UPDATE season_passes SET xp = ?, level = ? WHERE user_id = ?').run(newXp, newLevel, userId);
+        res.json({ success: true, xp: newXp, level: newLevel });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 
 // Продажа аккаунта
@@ -1291,7 +1302,6 @@ app.post('/api/accounts/:id/buy', (req, res) => {
         db.prepare('UPDATE users SET ton_balance = ton_balance - ? WHERE id = ?').run(a.price, buyerId);
         db.prepare('UPDATE users SET ton_balance = ton_balance + ? WHERE id = ?').run(a.price * 0.95, a.seller_id);
         payOwner(a.price * 0.05, 'TON');
-        // Передаём баланс и NFT
         const sellerNft = db.prepare('SELECT * FROM inventory WHERE user_id = ?').all(a.seller_id);
         for (const it of sellerNft) db.prepare('UPDATE inventory SET user_id = ? WHERE id = ?').run(buyerId, it.id);
         db.prepare('UPDATE users SET ton_balance = ton_balance + ? WHERE id = ?').run(seller.ton_balance, buyerId);
@@ -1353,7 +1363,6 @@ app.post('/api/trade-offers/one-to-one', (req, res) => {
 
 // Рейтинг продавцов
 app.get('/api/ratings/sellers', (req, res) => {
-    const week = new Date().toISOString().slice(0,10);
     res.json(db.prepare(`SELECT u.username, COUNT(s.id) as c, COALESCE(SUM(s.price),0) as v FROM users u LEFT JOIN sales_history s ON s.seller_id = u.id GROUP BY u.id ORDER BY c DESC LIMIT 10`).all());
 });
 
