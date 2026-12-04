@@ -238,7 +238,7 @@ db.exec(`
     UNIQUE(user_id, collection_slug)
   );
 
-  -- ===== НОВЫЕ ТАБЛИЦЫ (механики) =====
+  -- ===== НОВЫЕ ТАБЛИЦЫ ДЛЯ 40+ МЕХАНИК =====
   CREATE TABLE IF NOT EXISTS price_alerts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     user_id INTEGER,
@@ -421,6 +421,22 @@ db.exec(`
     expires_at INTEGER,
     UNIQUE(user_id)
   );
+  CREATE TABLE IF NOT EXISTS pinned_nfts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    nft_slug TEXT,
+    nft_name TEXT,
+    nft_emoji TEXT,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, nft_slug)
+  );
+  CREATE TABLE IF NOT EXISTS season_rewards_claimed (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    level INTEGER,
+    claimed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, level)
+  );
 `);
 
 const migrations = [
@@ -444,15 +460,16 @@ const migrations = [
   "ALTER TABLE auctions ADD COLUMN reserve_price REAL DEFAULT 0",
   "ALTER TABLE auctions ADD COLUMN is_urgent INTEGER DEFAULT 0",
   "ALTER TABLE logs ADD COLUMN ip TEXT",
-  // ===== ПРОФИЛЬ =====
+  // профиль
   "ALTER TABLE users ADD COLUMN bio TEXT",
   "ALTER TABLE users ADD COLUMN avatar_emoji TEXT DEFAULT '❄'",
   "ALTER TABLE users ADD COLUMN cover_style TEXT DEFAULT 'winter'",
   "ALTER TABLE users ADD COLUMN pinned_nft_slug TEXT",
-  // ===== НОВЫЕ ПОЛЯ =====
+  // механики
   "ALTER TABLE listings ADD COLUMN ice_auction INTEGER DEFAULT 0",
   "ALTER TABLE listings ADD COLUMN views INTEGER DEFAULT 0",
   "ALTER TABLE auctions ADD COLUMN anti_snipe_sec INTEGER DEFAULT 60",
+  "ALTER TABLE season_passes ADD COLUMN total_xp INTEGER DEFAULT 0",
 ];
 for (const m of migrations) { try { db.exec(m); } catch(e){} }
 
