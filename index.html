@@ -14,7 +14,6 @@
   --text:#f2f8ff; --muted:#8fa6c6;
   --hero1:#0e2a4d; --hero2:#0a1a30; --hero3:#14365e; --heroBorder:#2a4d7a;
   --accent:#4aa8ff; --accent2:#7c6cff;
-  --glass:rgba(255,255,255,.06);
 }
 body[data-theme="winter"] { --bg:#071426; --panel:#0d2038; --card:#152c4a; --border:#264a72; --blue:#8ad2ff; --cyan:#c0f0ff; --gold:#ffe8a8; --green:#6ee7a0; --red:#ff8fa8; --text:#f2fbff; --muted:#9ab8d6; --hero1:#12406a; --hero2:#0b2644; --hero3:#1a4a78; --heroBorder:#3a6ea8; --accent:#62b8ff; --accent2:#8c9cff; }
 body[data-theme="newyear"] { --bg:#0a0704; --panel:#1a0f0c; --card:#261512; --border:#4a2220; --blue:#ff8a6b; --cyan:#ffe0b3; --gold:#ffd77a; --green:#5ee08a; --red:#ff4d6d; --text:#fff6ea; --muted:#d0a898; --hero1:#4a1210; --hero2:#220808; --hero3:#5a1a16; --heroBorder:#8a3028; --accent:#f0503c; --accent2:#2abf9a; }
@@ -31,14 +30,11 @@ body { background:radial-gradient(circle at 50% -10%, var(--hero1) 0%, var(--bg)
 @keyframes floaty { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-6px)} }
 @keyframes spinPulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
 @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
-@keyframes rotate3d { 0%{transform:rotateY(0deg)} 100%{transform:rotateY(360deg)} }
 @keyframes levitate { 0%,100%{transform:translateY(0) rotateZ(-2deg)} 50%{transform:translateY(-10px) rotateZ(2deg)} }
-@keyframes shine { 0%{background-position:-200% center} 100%{background-position:200% center} }
 
 .section { display:none; animation:fadeUp .45s ease both; }
 .section.active { display:block; }
 
-/* 3D header */
 header { position:sticky; top:0; z-index:30; height:64px; padding:0 4%; background:linear-gradient(180deg,rgba(7,14,26,0.95),rgba(7,14,26,0.78)); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:10px; box-shadow:0 8px 24px rgba(0,0,0,.45), inset 0 -1px 0 rgba(255,255,255,.04); }
 .brand { font-size:17px; font-weight:900; color:var(--text); display:flex; align-items:center; gap:6px; cursor:pointer; transition:transform .3s; }
 .brand:hover { transform:scale(1.04); }
@@ -50,7 +46,6 @@ header { position:sticky; top:0; z-index:30; height:64px; padding:0 4%; backgrou
 .container { width:92%; max-width:1120px; margin:auto; padding-top:16px; position:relative; z-index:1; }
 h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.15); }
 
-/* 3D кнопки */
 .btn-primary, .btn-glass, .btn-spin { border:none; padding:12px 18px; border-radius:13px; font-size:13.5px; font-weight:700; cursor:pointer; transition:all .28s cubic-bezier(.2,.8,.2,1); position:relative; overflow:hidden; box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); }
 .btn-primary { background:linear-gradient(160deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 4px 0 #1f3d63, 0 8px 20px rgba(74,168,255,.35), inset 0 1px 0 rgba(255,255,255,.25); }
 .btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 0 #1f3d63, 0 12px 28px rgba(74,168,255,.45), inset 0 1px 0 rgba(255,255,255,.3); }
@@ -60,13 +55,11 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .btn-spin { background:linear-gradient(160deg,#ff7a4d,#ffd77a); color:#0a0a0a; box-shadow:0 4px 0 #8a4212, 0 8px 20px rgba(255,160,80,.35), inset 0 1px 0 rgba(255,255,255,.35); }
 .btn-spin:hover { transform:translateY(-2px); box-shadow:0 6px 0 #8a4212, 0 12px 28px rgba(255,160,80,.45); }
 
-/* 3D сетка и карточки */
 .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
 .card { background:linear-gradient(160deg,var(--card),var(--panel)); border:1px solid var(--border); border-radius:18px; padding:10px; display:flex; flex-direction:column; position:relative; transition:transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .3s; animation:pop .45s ease both; box-shadow:0 6px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05); transform-style:preserve-3d; }
 .card:hover { transform:translateY(-6px) rotateX(2deg); border-color:var(--blue); box-shadow:0 14px 0 rgba(0,0,0,.3), 0 24px 44px rgba(0,0,0,.5), 0 0 26px rgba(108,196,255,.18), inset 0 1px 0 rgba(255,255,255,.08); }
 .card-img { height:138px; border-radius:14px; overflow:hidden; margin-bottom:9px; background:radial-gradient(circle at 50% 30%,#2a4d7a,#0d1a2e); display:flex; align-items:center; justify-content:center; transition:transform .4s ease; position:relative; }
 .card:hover .card-img { transform:scale(1.04); }
-.card-img::after { content:''; position:absolute; inset:0; background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.15) 50%,transparent 70%); background-size:200% 100%; animation:shine 3s linear infinite; pointer-events:none; }
 .card-img img { width:100%; height:100%; object-fit:cover; transition:transform .5s ease; }
 .card:hover .card-img img { transform:scale(1.06); }
 .card-emoji { font-size:54px; }
@@ -214,7 +207,6 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .tg-link-copy { background:linear-gradient(160deg,var(--accent),var(--accent2)); border:none; border-radius:10px; color:#fff; width:36px; height:36px; font-size:16px; cursor:pointer; transition:all .25s; box-shadow:0 2px 0 #1f3d63; }
 .tg-link-copy:hover { transform:scale(1.08); }
 
-/* NFT-декор вокруг аватара */
 .tg-decor { position:absolute; inset:0; pointer-events:none; z-index:1; }
 .tg-decor-item { position:absolute; width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--card),var(--panel)); border:2px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:18px; box-shadow:0 4px 14px rgba(0,0,0,.4), 0 0 14px rgba(255,215,122,.25); pointer-events:auto; cursor:pointer; transition:all .3s ease; overflow:hidden; animation:floaty 3.5s ease-in-out infinite; }
 .tg-decor-item img { width:100%; height:100%; object-fit:cover; }
@@ -270,11 +262,162 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .pass-level button { width:100%; margin-top:6px; padding:5px; border-radius:8px; font-size:10px; font-weight:700; border:none; cursor:pointer; background:var(--accent); color:#fff; }
 .pass-level button:disabled { background:var(--border); color:var(--muted); cursor:not-allowed; }
 
-.pass-quests { margin-top:12px; }
-.pass-quest { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; box-shadow:0 3px 0 rgba(0,0,0,.3); }
-.pass-quest .q-txt { flex:1; font-size:12px; }
-.pass-quest .q-reward { color:var(--gold); font-weight:800; font-size:12px; margin-left:8px; }
-.pass-quest .q-done { color:var(--green); font-size:16px; }
+/* ===== 3D КРАФТ ===== */
+.craft-scene {
+    perspective: 1200px;
+    height: 260px;
+    position: relative;
+    margin: 10px 0;
+}
+.craft-card {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 84px;
+    height: 84px;
+    border-radius: 14px;
+    background: linear-gradient(160deg,var(--card),var(--panel));
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    transform-style: preserve-3d;
+    transition: all .8s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 10px 24px rgba(0,0,0,.5);
+}
+.craft-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+.craft-card.slot-0 { transform: translate(-160px, -50%) rotateY(-25deg); }
+.craft-card.slot-1 { transform: translate(-50%, -50%) rotateY(0deg); }
+.craft-card.slot-2 { transform: translate(60px, -50%) rotateY(25deg); }
+.craft-card.merge {
+    animation: mergeToCenter .8s cubic-bezier(.2,.8,.2,1) forwards;
+}
+@keyframes mergeToCenter {
+    0% { transform: translate(var(--x), -50%) rotateY(0deg) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) rotateY(360deg) scale(0.2); opacity: 0; }
+}
+.craft-result {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    width: 110px;
+    height: 110px;
+    border-radius: 18px;
+    background: radial-gradient(circle, rgba(255,215,122,.3), transparent 70%);
+    border: 3px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 50px;
+    box-shadow: 0 0 60px rgba(255,215,122,.6);
+    transition: all .6s cubic-bezier(.2,.8,.2,1);
+    z-index: 5;
+}
+.craft-result.show {
+    transform: translate(-50%, -50%) scale(1);
+    animation: resultPulse 1.2s ease-in-out infinite;
+}
+@keyframes resultPulse {
+    0%,100% { box-shadow: 0 0 40px rgba(255,215,122,.5); }
+    50% { box-shadow: 0 0 80px rgba(255,215,122,.9); }
+}
+.craft-flash {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle, #fff, transparent 70%);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 60;
+    transition: opacity .3s;
+}
+.craft-flash.on { opacity: 1; }
+
+/* ===== 3D ТРЕЙД ===== */
+.trade-scene {
+    perspective: 1000px;
+    height: 240px;
+    position: relative;
+    margin: 10px 0;
+}
+.trade-side {
+    position: absolute;
+    top: 50%;
+    width: 90px;
+    height: 90px;
+    border-radius: 16px;
+    background: linear-gradient(160deg,var(--card),var(--panel));
+    border: 2px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    transition: all .8s cubic-bezier(.2,.8,.2,1);
+    box-shadow: 0 10px 24px rgba(0,0,0,.5);
+}
+.trade-side img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
+.trade-left { left: 20px; transform: translateY(-50%) rotateY(15deg); }
+.trade-right { right: 20px; transform: translateY(-50%) rotateY(-15deg); }
+.trade-left.swap { transform: translateY(-50%) translateX(120px) rotateY(0deg); }
+.trade-right.swap { transform: translateY(-50%) translateX(-120px) rotateY(0deg); }
+.trade-arrow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 28px;
+    color: var(--gold);
+    animation: floaty 1.5s ease-in-out infinite;
+}
+
+/* ===== КВЕСТЫ ===== */
+.quest-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(160deg,var(--panel),var(--card));
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 11px 13px;
+    margin-bottom: 8px;
+    box-shadow: 0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+    transition: all .3s;
+}
+.quest-row.done {
+    border-color: var(--green);
+    background: linear-gradient(160deg,rgba(74,222,128,.12),var(--card));
+    box-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(74,222,128,.2);
+}
+.quest-row .q-title { flex: 1; font-size: 12.5px; }
+.quest-row .q-progress { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.quest-row .q-reward { color: var(--gold); font-weight: 800; font-size: 12px; margin-left: 8px; }
+.quest-row .q-btn {
+    background: linear-gradient(160deg,var(--accent),var(--accent2));
+    border: none;
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 2px 0 #1f3d63;
+    transition: all .25s;
+}
+.quest-row .q-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; box-shadow: none; }
+.quest-bar {
+    height: 5px;
+    background: rgba(0,0,0,.4);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+.quest-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg,var(--accent),var(--cyan));
+    border-radius: 3px;
+    transition: width .6s cubic-bezier(.2,.8,.2,1);
+}
 
 @media (max-width:860px) { .grid { grid-template-columns:repeat(3,1fr); } .mech-grid { grid-template-columns:1fr; } .pass-levels { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); gap:9px; } .card-img { height:110px; } .wallet-cards { grid-template-columns:1fr; } .b-nav-btn { font-size:10px; padding:5px 3px; } .roulette-prizes { grid-template-columns:repeat(2,1fr); } .pass-levels { grid-template-columns:repeat(2,1fr); } }
@@ -355,12 +498,10 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
             <div class="lock-icon">🎫</div>
             <h1>Сезонный пропуск ❄</h1>
             <p>50 TON · 30 дней · XP за действия · Награды за уровни</p>
-            <div id="passContent">
-                <div class="empty">Загрузка...</div>
-            </div>
+            <div id="passContent"><div class="empty">Загрузка...</div></div>
         </div>
         <div class="catalog-head"><h2>📋 Квесты пропуска</h2></div>
-        <div class="pass-quests" id="passQuests"></div>
+        <div id="passQuests"></div>
         <div class="catalog-head"><h2>🏆 Уровни и награды</h2></div>
         <div class="pass-levels" id="passLevels"></div>
     </div>
@@ -430,7 +571,6 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
         <div class="catalog-head"><h2>🏆 Топ продавцов</h2></div>
         <div class="listings-list" id="topSellersList"></div>
 
-        <!-- Админка -->
         <div id="adminSection" style="display:none">
             <div class="catalog-head"><h2>🔑 Админ-панель</h2></div>
             <div class="row" style="margin-bottom:10px">
@@ -483,7 +623,9 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 <div class="modal" id="profileEditModal"><div class="modal-box"><h3>✏️ Настроить профиль</h3><div class="edit-avatar" style="display:flex;justify-content:center;margin-bottom:12px"><input type="text" id="editAvatar" maxlength="2" placeholder="❄" style="width:60px;height:60px;text-align:center;font-size:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:#fff;outline:none"></div><input type="text" class="m-input" id="editBio" placeholder="Био (до 200)" maxlength="200"><button class="btn-primary" onclick="saveProfile()" style="width:100%;margin-bottom:8px">Сохранить</button><button class="btn-glass" onclick="closeM('profileEditModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="pinModal"><div class="modal-box" style="max-width:450px"><h3>📌 Закрепить NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">До 5 NFT. Отображаются вокруг аватара.</p><div class="grid" id="pinGrid" style="grid-template-columns:repeat(3,1fr)"></div><button class="btn-glass" onclick="closeM('pinModal')" style="width:100%;margin-top:10px">Закрыть</button></div></div>
 <div class="modal" id="winterCaseModal"><div class="modal-box"><h3>❄ Зимний кейс</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">5 TON. Внутри: 10⭐ / 25⭐ / 2 TON / редкий NFT.</p><button class="btn-primary" onclick="doWinterCase()" style="width:100%;margin-bottom:8px">Открыть</button><button class="btn-glass" onclick="closeM('winterCaseModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="craftModal"><div class="modal-box"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых + 2 TON → 1 редкий</p><input type="text" class="m-input" id="craftSlug" placeholder="Slug (snowglobe)"><button class="btn-primary" onclick="doCraft()" style="width:100%;margin-bottom:8px">Крафтить</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="craftModal"><div class="modal-box" style="max-width:460px"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 редкий</p><div class="craft-scene" id="craftScene"></div><input type="text" class="m-input" id="craftSlug" placeholder="Slug (например snowglobe)"><button class="btn-primary" onclick="startCraft()" style="width:100%;margin-bottom:8px">Крафтить</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
+<div class="craft-flash" id="craftFlash"></div>
+<div class="modal" id="tradeAnimModal"><div class="modal-box" style="max-width:460px"><h3>🔄 Обмен NFT</h3><div class="trade-scene" id="tradeScene"><div class="trade-side trade-left" id="tradeLeft"></div><div class="trade-arrow">⇄</div><div class="trade-side trade-right" id="tradeRight"></div></div><div id="tradeResult" style="font-size:14px;color:var(--gold);font-weight:800;margin:10px 0;min-height:24px"></div><button class="btn-glass" onclick="closeM('tradeAnimModal')" style="width:100%">Закрыть</button></div></div>
 <div class="modal" id="alertModal"><div class="modal-box"><h3>🔔 Алерт цены</h3><input type="text" class="m-input" id="alertSlug" placeholder="Slug"><input type="number" class="m-input" id="alertPrice" placeholder="Цена TON"><button class="btn-primary" onclick="createAlert()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('alertModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="collectionModal"><div class="modal-box"><h3>📚 Коллекция</h3><input type="text" class="m-input" id="colName" placeholder="Название"><input type="text" class="m-input" id="colSlugs" placeholder="Slugs через запятую"><div class="toggle-row"><span>Публичная</span><input type="checkbox" id="colPublic" checked></div><button class="btn-primary" onclick="createCollection()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('collectionModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="accountModal"><div class="modal-box"><h3>👤 Продажа аккаунта</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">5% комиссия</p><input type="number" class="m-input" id="accPrice" placeholder="Цена TON"><button class="btn-primary" onclick="doAccountList()" style="width:100%;margin-bottom:8px">Выставить</button><button class="btn-glass" onclick="closeM('accountModal')" style="width:100%">Отмена</button></div></div>
@@ -786,11 +928,9 @@ async function loadPass() {
             </div>
             <button class="btn-primary" onclick="buySeason()" style="width:100%;margin-bottom:8px">Купить пропуск (50 TON)</button>`;
     } else {
-        const levels = [1,2,3,4,5,6,7,8,9,10];
-        const xpForLevel = (lv) => lv * 100;
         const currentXp = seasonData.xp || 0;
         const curLevel = seasonData.level || 1;
-        const nextXp = xpForLevel(curLevel);
+        const nextXp = curLevel * 100;
         const pct = Math.min(100, Math.floor((currentXp / nextXp) * 100));
         box.innerHTML = `
             <div class="pass-status">
@@ -805,41 +945,43 @@ async function loadPass() {
     renderPassLevels();
 }
 
-function renderPassQuests() {
+async function renderPassQuests() {
     const box = document.getElementById('passQuests');
     if(!seasonData || !seasonData.active) { box.innerHTML = '<div class="empty">Купи пропуск, чтобы открыть квесты</div>'; return; }
-    const quests = [
-        {code:'buy', t:'Купить 1 лот', xp:50},
-        {code:'sell', t:'Продать 1 лот', xp:50},
-        {code:'bid', t:'Сделать ставку', xp:30},
-        {code:'case', t:'Открыть зимний кейс', xp:40},
-        {code:'craft', t:'Скрафтить NFT', xp:40},
-        {code:'trade', t:'Обменять NFT', xp:30}
+    let progress = [];
+    try {
+        const r = await fetch(API+'/api/quests/'+currentUser.id);
+        progress = await r.json();
+    } catch(e) {}
+    const defs = [
+        {code:'buy', t:'Купить 1 лот', xp:50, target:1},
+        {code:'sell', t:'Выставить 1 лот', xp:50, target:1},
+        {code:'bid', t:'Сделать ставку', xp:30, target:1},
+        {code:'case', t:'Открыть зимний кейс', xp:40, target:1},
+        {code:'craft', t:'Скрафтить NFT', xp:40, target:1},
+        {code:'trade', t:'Обменять NFT', xp:30, target:1}
     ];
-    const done = JSON.parse(localStorage.getItem('frost_quests_'+currentUser.id+'_'+new Date().toDateString()) || '[]');
-    box.innerHTML = quests.map(q=>{
-        const isDone = done.includes(q.code);
-        return `<div class="pass-quest">
-            <div class="q-txt">${q.t}</div>
-            <div class="q-reward">+${q.xp} XP</div>
-            ${isDone ? '<div class="q-done">✅</div>' : `<button class="btn-glass" style="padding:6px 10px;font-size:11px" onclick="doQuest('${q.code}',${q.xp})">Сделать</button>`}
+    box.innerHTML = defs.map(q => {
+        const p = progress.find(x => x.code === q.code) || { progress:0, target:q.target, claimed:0 };
+        const done = p.progress >= p.target;
+        const pct = Math.min(100, Math.floor((p.progress / p.target) * 100));
+        return `<div class="quest-row ${done?'done':''}">
+            <div class="q-title">${q.t}
+                <div class="q-progress">${p.progress} / ${p.target} • +${q.xp} XP</div>
+                <div class="quest-bar"><div class="quest-bar-fill" style="width:${pct}%"></div></div>
+            </div>
+            ${done ? (p.claimed ? '<div class="q-reward">✅</div>' : `<button class="q-btn" onclick="claimQuest('${q.code}',${q.xp})">Забрать</button>`) : `<div class="q-reward">${q.xp} XP</div>`}
         </div>`;
     }).join('');
 }
 
-function doQuest(code, xp) {
-    if(!currentUser || !seasonData || !seasonData.active) return toast('⚠️ Нет пропуска');
-    const key = 'frost_quests_'+currentUser.id+'_'+new Date().toDateString();
-    const done = JSON.parse(localStorage.getItem(key) || '[]');
-    if(done.includes(code)) return toast('⏳ Уже выполнено');
-    done.push(code);
-    localStorage.setItem(key, JSON.stringify(done));
-    fetch(API+'/api/season/quest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, code, xp})})
-        .then(r=>r.json()).then(d=>{
-            if(d.error) return toast('❌ '+d.error);
-            toast('✅ +'+xp+' XP');
-            loadPass();
-        });
+async function claimQuest(code, xp) {
+    if(!currentUser) return toast('⚠️ Войдите');
+    const r = await fetch(API+'/api/season/quest',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, code, xp})});
+    const d = await r.json();
+    if(d.error) return toast('❌ '+d.error);
+    toast('✅ +'+xp+' XP');
+    loadPass();
 }
 
 function renderPassLevels() {
@@ -882,6 +1024,94 @@ function buySeason() {
             toast('🎫 Пропуск куплен');
             refreshBalance(); loadPass();
         });
+}
+
+/* ===== 3D КРАФТ ===== */
+function openCraft() {
+    if(!currentUser) return toast('⚠️ Войдите');
+    document.getElementById('craftScene').innerHTML = '';
+    document.getElementById('craftSlug').value = '';
+    document.getElementById('craftModal').style.display='flex';
+}
+
+async function startCraft() {
+    const slug = document.getElementById('craftSlug').value.trim();
+    if(!slug) return toast('⚠️ Slug');
+    const scene = document.getElementById('craftScene');
+    scene.innerHTML = '';
+    const urls = [0,1,2].map(i => imgUrl(slug, 1));
+    for (let i=0; i<3; i++) {
+        const card = document.createElement('div');
+        card.className = 'craft-card slot-'+i;
+        card.innerHTML = `<img src="${urls[i]}" onerror="this.style.display='none'">`;
+        scene.appendChild(card);
+    }
+    await new Promise(r => setTimeout(r, 600));
+    for (let i=0; i<3; i++) {
+        const card = scene.children[i];
+        card.style.setProperty('--x', i===0?'-160px':(i===1?'-50%':'60px'));
+        card.classList.add('merge');
+    }
+    await new Promise(r => setTimeout(r, 800));
+    const flash = document.getElementById('craftFlash');
+    flash.classList.add('on');
+    setTimeout(()=>flash.classList.remove('on'), 300);
+    scene.innerHTML = '';
+    const result = document.createElement('div');
+    result.className = 'craft-result';
+    result.innerHTML = '❄';
+    scene.appendChild(result);
+    setTimeout(()=>result.classList.add('show'), 100);
+    const r = await fetch(API+'/api/craft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug})});
+    const d = await r.json();
+    if(d.error) { toast('❌ '+d.error); closeM('craftModal'); return; }
+    toast('⚒ Скрафчено: '+d.result);
+    result.innerHTML = `<img src="${imgUrl(d.result,1)}" style="width:100%;height:100%;object-fit:cover;border-radius:16px" onerror="this.parentElement.innerText='❄'">`;
+    refreshBalance(); loadProfile();
+    setTimeout(()=>{ closeM('craftModal'); scene.innerHTML=''; }, 1800);
+}
+
+/* ===== 3D ТРЕЙД ===== */
+function openTradeModal() {
+    if(!currentUser) return toast('⚠️ Войдите');
+    fetch(API+'/api/inventory/'+currentUser.id).then(r=>r.json()).then(inv=>{
+        if(!inv.length) return toast('⚠️ Нет NFT');
+        const my = prompt('Твой NFT (slug):\n' + inv.map(i=>i.nft_slug).join(', '));
+        if(!my) return;
+        const to = prompt('Кому (ID):');
+        if(!to) return;
+        const their = prompt('Их NFT (slug):');
+        if(!their) return;
+        showTradeAnim(my, their, to);
+    });
+}
+
+async function showTradeAnim(mySlug, theirSlug, toUser) {
+    const modal = document.getElementById('tradeAnimModal');
+    const left = document.getElementById('tradeLeft');
+    const right = document.getElementById('tradeRight');
+    const res = document.getElementById('tradeResult');
+    left.innerHTML = `<img src="${imgUrl(mySlug,1)}" onerror="this.parentElement.innerText='❄'">`;
+    right.innerHTML = `<img src="${imgUrl(theirSlug,1)}" onerror="this.parentElement.innerText='❄'">`;
+    res.innerText = '';
+    modal.style.display='flex';
+    await new Promise(r => setTimeout(r, 400));
+    left.classList.add('swap');
+    right.classList.add('swap');
+    await new Promise(r => setTimeout(r, 800));
+    const flash = document.getElementById('craftFlash');
+    flash.classList.add('on');
+    setTimeout(()=>flash.classList.remove('on'), 300);
+    await new Promise(r => setTimeout(r, 300));
+    left.classList.remove('swap');
+    right.classList.remove('swap');
+    left.innerHTML = `<img src="${imgUrl(theirSlug,1)}" onerror="this.parentElement.innerText='❄'">`;
+    right.innerHTML = `<img src="${imgUrl(mySlug,1)}" onerror="this.parentElement.innerText='❄'">`;
+    const r = await fetch(API+'/api/trade-offers/one-to-one',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fromUser:currentUser.id, toUser:Number(toUser), mySlug, theirSlug})});
+    const d = await r.json();
+    if(d.error) { res.innerText = '❌ '+d.error; return; }
+    res.innerText = '✅ Обмен создан, ожидает подтверждения';
+    setTimeout(()=>{ closeM('tradeAnimModal'); loadInventory(); }, 1800);
 }
 
 /* ===== ПРОФИЛЬ ===== */
@@ -992,13 +1222,6 @@ function doWinterCase() {
     fetch(API+'/api/winter-case',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id})})
         .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('winterCaseModal'); toast('❄ '+(d.result||'Открыт')); refreshBalance(); });
 }
-function openCraft() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('craftModal').style.display='flex'; }
-function doCraft() {
-    const slug = document.getElementById('craftSlug').value.trim();
-    if(!slug) return toast('⚠️ Slug');
-    fetch(API+'/api/craft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug})})
-        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); closeM('craftModal'); toast('⚒ '+d.result); refreshBalance(); loadProfile(); });
-}
 function openAlertModal() { if(!currentUser) return toast('⚠️ Войдите'); document.getElementById('alertModal').style.display='flex'; }
 function createAlert() {
     const slug = document.getElementById('alertSlug').value.trim();
@@ -1031,14 +1254,6 @@ function loadCollections() {
         if(!list.length) { box.innerHTML = '<div class="empty">Нет коллекций</div>'; return; }
         box.innerHTML = list.map(c=>`<div class="listing-item"><strong>📚 ${c.name}</strong><span style="color:var(--muted);font-size:10px">${JSON.parse(c.nft_slugs).length} NFT</span></div>`).join('');
     });
-}
-function openTradeModal() {
-    if(!currentUser) return toast('⚠️ Войдите');
-    const to = prompt('Кому (ID):'); if(!to) return;
-    const my = prompt('Мой NFT slug:'); if(!my) return;
-    const their = prompt('Их NFT slug:'); if(!their) return;
-    fetch(API+'/api/trade-offers/one-to-one',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fromUser:currentUser.id, toUser:Number(to), mySlug:my, theirSlug:their})})
-        .then(r=>r.json()).then(d=>{ if(d.error) return toast('❌ '+d.error); toast('🔄 Предложение отправлено'); });
 }
 function loadTradeOffers() {
     if(!currentUser) return;
