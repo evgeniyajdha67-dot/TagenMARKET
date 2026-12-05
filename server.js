@@ -12,8 +12,8 @@ app.use(express.json({ limit: '1mb' }));
 
 const SUPER_ADMIN = 'tagen';
 const SALT_ROUNDS = 12;
-const SELL_TON_TO_STARS = 10;
-const BUY_TON_FOR_STARS = 20;
+const SELL_TON_TO_STARS = 10;    // 1 TON = 10 ⭐
+const BUY_TON_FOR_STARS = 20;    // 20 ⭐ = 1 TON
 const EXCHANGE_FEE_PCT = 2;
 
 const FEE_SALE = 10;
@@ -1240,7 +1240,7 @@ app.post('/api/blind-auctions/:id/bid', (req, res) => {
     res.json({ success: true });
 });
 
-// Крафт NFT
+// Крафт NFT (шансы 60/30/10)
 app.post('/api/craft', (req, res) => {
     try {
         const { userId, slug } = req.body;
@@ -1248,8 +1248,18 @@ app.post('/api/craft', (req, res) => {
         if (items.length < 3) return res.status(400).json({ error: 'Нужно 3 одинаковых NFT' });
         const u = getUser(userId);
         if (!u || u.ton_balance < 2) return res.status(400).json({ error: 'Нужно 2 TON' });
-        const pool = ['frostcrown','winterowl','aurorabear','snowglobe','snowmittens','goldenstar'];
-        const out = pool[Math.floor(Math.random() * pool.length)];
+        const roll = Math.random() * 100;
+        let out;
+        if (roll < 60) {
+            const pool = ['snowglobe','snowmittens','silverbell'];
+            out = pool[Math.floor(Math.random() * pool.length)];
+        } else if (roll < 90) {
+            const pool = ['winterowl','aurorabear','frostcrystal'];
+            out = pool[Math.floor(Math.random() * pool.length)];
+        } else {
+            const pool = ['frostcrown','goldenstar'];
+            out = pool[Math.floor(Math.random() * pool.length)];
+        }
         const trx = db.transaction(() => {
             for (const it of items) db.prepare('DELETE FROM inventory WHERE id = ?').run(it.id);
             db.prepare('UPDATE users SET ton_balance = ton_balance - 2 WHERE id = ?').run(userId);
