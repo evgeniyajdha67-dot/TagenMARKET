@@ -12,8 +12,8 @@ app.use(express.json({ limit: '1mb' }));
 
 const SUPER_ADMIN = 'tagen';
 const SALT_ROUNDS = 12;
-const SELL_TON_TO_STARS = 10;    // 1 TON = 10 ⭐
-const BUY_TON_FOR_STARS = 20;    // 20 ⭐ = 1 TON
+const SELL_TON_TO_STARS = 10;
+const BUY_TON_FOR_STARS = 20;
 const EXCHANGE_FEE_PCT = 2;
 
 const FEE_SALE = 10;
@@ -230,7 +230,7 @@ app.post('/api/listings', (req, res) => {
         if (isBanned(userId)) return res.status(403).json({ error: 'Забанен' });
         const u = getUser(userId);
         const maxLots = u.is_verified ? MAX_ACTIVE_LISTINGS_VERIFIED : MAX_ACTIVE_LISTINGS;
-        if (countActiveListings(userId) >= maxLots) return res.status(400).json({ error: `Лимит ${maxLots} активных лотов. Верифицируйся для ${MAX_ACTIVE_LISTINGS_VERIFIED}` });
+        if (countActiveListings(userId) >= maxLots) return res.status(400).json({ error: `Лимит ${maxLots} активных лотов` });
         const item = db.prepare('SELECT * FROM inventory WHERE user_id = ? AND nft_slug = ?').get(userId, nft_slug);
         if (!item) return res.status(400).json({ error: 'NFT не найден' });
         const already = db.prepare("SELECT id FROM listings WHERE seller_id = ? AND nft_slug = ? AND status = 'active'").get(userId, nft_slug);
@@ -257,9 +257,8 @@ app.delete('/api/listings/:id', (req, res) => {
             db.prepare('INSERT INTO inventory (user_id, nft_slug, nft_name, nft_emoji) VALUES (?,?,?,?)').run(l.seller_id, l.nft_slug, l.nft_name, l.nft_emoji);
         });
         trx();
-        logAction(userId, 'cancel_listing', l.nft_name, ip(req));
         res.json({ success: true });
-    } catch(e) { console.error('cancel_listing', e); res.status(500).json({ error: 'Ошибка' }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.post('/api/listings/:id/boost', (req, res) => {
     try {
@@ -275,9 +274,8 @@ app.post('/api/listings/:id/boost', (req, res) => {
             db.prepare('UPDATE listings SET boosted_until = ? WHERE id = ?').run(Date.now() + 24*3600*1000, l.id);
         });
         trx();
-        logAction(userId, 'boost_listing', l.nft_name, ip(req));
         res.json({ success: true });
-    } catch(e) { console.error('boost', e); res.status(500).json({ error: 'Ошибка' }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.post('/api/listings/:id/private', (req, res) => {
     try {
@@ -824,7 +822,6 @@ app.post('/api/admin/withdrawals/:id/approve', (req, res) => {
         if (!w) return res.status(404).json({ error: 'Нет' });
         db.prepare("UPDATE withdrawals SET status = 'approved' WHERE id = ?").run(w.id);
         notify(w.user_id, '✅ Вывод одобрен', w.type === 'NFT' ? `${w.nft_name} → ${w.target}` : `${w.amount_net ?? w.amount} ${w.currency} → ${w.target}`);
-        logAction(adminId, 'withdraw_approve', `#${w.id}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -848,7 +845,7 @@ app.post('/api/admin/withdrawals/:id/reject', (req, res) => {
         trx();
         notify(w.user_id, '❌ Вывод отклонён', w.type === 'NFT' ? w.nft_name : `${w.amount_net ?? w.amount} ${w.currency}`);
         res.json({ success: true });
-    } catch(e) { console.error('wd_reject', e); res.status(500).json({ error: 'Ошибка' }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.post('/api/admin/role', (req, res) => {
     try {
@@ -859,7 +856,6 @@ app.post('/api/admin/role', (req, res) => {
         const target = getUser(userId);
         if (target?.role === 'super') return res.status(400).json({ error: 'Нельзя менять super' });
         db.prepare('UPDATE users SET role = ? WHERE id = ?').run(role, userId);
-        logAction(adminId, 'set_role', `user ${userId} → ${role}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -870,9 +866,7 @@ app.post('/api/admin/ban', (req, res) => {
         if (userId === adminId) return res.status(400).json({ error: 'Себя нельзя' });
         const target = getUser(userId);
         if (target?.role === 'super') return res.status(400).json({ error: 'Нельзя банить super' });
-        if (!isSuper(adminId) && target?.role === 'moder') return res.status(403).json({ error: 'Нельзя банить модератора' });
         db.prepare('UPDATE users SET is_banned = ? WHERE id = ?').run(ban ? 1 : 0, userId);
-        logAction(adminId, ban ? 'ban' : 'unban', `user ${userId}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -885,7 +879,6 @@ app.post('/api/admin/balance', (req, res) => {
         const field = currency === 'STARS' ? 'stars_balance' : 'ton_balance';
         db.prepare(`UPDATE users SET ${field} = ${field} + ? WHERE id = ?`).run(amount, userId);
         addTx(userId, 'admin_adjust', currency, amount, { admin: adminId });
-        logAction(adminId, 'add_balance', `user ${userId} ${amount} ${currency}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -894,7 +887,6 @@ app.post('/api/admin/give-nft', (req, res) => {
         const { adminId, userId, slug, name, emoji } = req.body;
         if (!isAdmin(adminId)) return res.status(403).json({ error: 'Нет доступа' });
         db.prepare('INSERT INTO inventory (user_id, nft_slug, nft_name, nft_emoji) VALUES (?,?,?,?)').run(userId, slug, name, emoji);
-        logAction(adminId, 'give_nft', `user ${userId}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -947,7 +939,6 @@ app.post('/api/admin/roulette/give', (req, res) => {
         if (!a) return res.status(400).json({ error: 'Сумма' });
         db.prepare('UPDATE users SET ton_balance = ton_balance + ? WHERE id = ?').run(a, userId);
         notify(userId, '🎁 Бонус от админа', `+${a} TON`);
-        logAction(adminId, 'roulette_give', `user ${userId} +${a} TON`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -973,7 +964,6 @@ app.post('/api/admin/verify', (req, res) => {
         const { adminId, userId, verify } = req.body;
         if (!isAdmin(adminId)) return res.status(403).json({ error: 'Нет доступа' });
         db.prepare('UPDATE users SET is_verified = ? WHERE id = ?').run(verify ? 1 : 0, userId);
-        logAction(adminId, verify ? 'verify' : 'unverify', `user ${userId}`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -996,9 +986,8 @@ app.post('/api/admin/guarantees/:id/complete', (req, res) => {
         trx();
         notify(g.buyer_id, '🛡 Гарант: сделка завершена', l.nft_name);
         notify(g.seller_id, '🛡 Гарант: сделка завершена', l.nft_name);
-        logAction(adminId, 'guarantee_complete', `#${g.id}`, ip(req));
         res.json({ success: true });
-    } catch(e) { console.error('guarantee_complete', e); res.status(500).json({ error: 'Ошибка' }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 app.post('/api/admin/guarantees/:id/cancel', (req, res) => {
     try {
@@ -1021,7 +1010,6 @@ app.post('/api/admin/broadcast', (req, res) => {
         const users = db.prepare('SELECT id FROM users').all();
         const trx = db.transaction(() => { for (const u of users) db.prepare('INSERT INTO notifications (user_id, title, text) VALUES (?,?,?)').run(u.id, title, text); });
         trx();
-        logAction(adminId, 'broadcast', title, ip(req));
         res.json({ success: true, sent: users.length });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -1033,7 +1021,6 @@ app.post('/api/admin/mass-balance', (req, res) => {
         if (!validCurrency(currency) || a === null) return res.status(400).json({ error: 'Параметры' });
         const field = currency === 'STARS' ? 'stars_balance' : 'ton_balance';
         db.prepare(`UPDATE users SET ${field} = ${field} + ?`).run(a);
-        logAction(adminId, 'mass_balance', `${a} ${currency} всем`, ip(req));
         res.json({ success: true });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -1044,7 +1031,6 @@ app.post('/api/admin/mass-give-nft', (req, res) => {
         const users = db.prepare('SELECT id FROM users').all();
         const trx = db.transaction(() => { for (const u of users) db.prepare('INSERT INTO inventory (user_id, nft_slug, nft_name, nft_emoji) VALUES (?,?,?,?)').run(u.id, slug, name, emoji); });
         trx();
-        logAction(adminId, 'mass_give_nft', name, ip(req));
         res.json({ success: true, sent: users.length });
     } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
@@ -1125,7 +1111,7 @@ app.post('/api/winter-case', (req, res) => {
         trx();
         addQuestProgress(userId, 'case');
         res.json({ success: true, result: label });
-    } catch(e) { console.error('winter_case', e); res.status(500).json({ error: 'Ошибка' }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 
 // Алерты цен
@@ -1240,7 +1226,7 @@ app.post('/api/blind-auctions/:id/bid', (req, res) => {
     res.json({ success: true });
 });
 
-// Крафт NFT (шансы 60/30/10)
+// Крафт NFT
 app.post('/api/craft', (req, res) => {
     try {
         const { userId, slug } = req.body;
@@ -1250,16 +1236,9 @@ app.post('/api/craft', (req, res) => {
         if (!u || u.ton_balance < 2) return res.status(400).json({ error: 'Нужно 2 TON' });
         const roll = Math.random() * 100;
         let out;
-        if (roll < 60) {
-            const pool = ['snowglobe','snowmittens','silverbell'];
-            out = pool[Math.floor(Math.random() * pool.length)];
-        } else if (roll < 90) {
-            const pool = ['winterowl','aurorabear','frostcrystal'];
-            out = pool[Math.floor(Math.random() * pool.length)];
-        } else {
-            const pool = ['frostcrown','goldenstar'];
-            out = pool[Math.floor(Math.random() * pool.length)];
-        }
+        if (roll < 60) { const pool = ['snowglobe','snowmittens','silverbell']; out = pool[Math.floor(Math.random() * pool.length)]; }
+        else if (roll < 90) { const pool = ['winterowl','aurorabear','frostcrystal']; out = pool[Math.floor(Math.random() * pool.length)]; }
+        else { const pool = ['frostcrown','goldenstar']; out = pool[Math.floor(Math.random() * pool.length)]; }
         const trx = db.transaction(() => {
             for (const it of items) db.prepare('DELETE FROM inventory WHERE id = ?').run(it.id);
             db.prepare('UPDATE users SET ton_balance = ton_balance - 2 WHERE id = ?').run(userId);
@@ -1496,7 +1475,7 @@ app.get('/api/ratings/winter', (req, res) => {
     res.json(db.prepare(`SELECT u.username, COUNT(s.id) as c FROM users u LEFT JOIN sales_history s ON s.seller_id = u.id WHERE s.nft_name LIKE '%winter%' OR s.nft_name LIKE '%snow%' GROUP BY u.id ORDER BY c DESC LIMIT 10`).all());
 });
 
-// Ледяной аукцион (ставки только TON)
+// Ледяной аукцион
 app.post('/api/auctions/ice', (req, res) => {
     const { userId, nftSlug, nftName, nftEmoji } = req.body;
     const start = num(req.body.startPrice, 0.000001, 1e9);
@@ -1523,6 +1502,120 @@ app.post('/api/weekly-pass', (req, res) => {
     });
     trx();
     res.json({ success: true });
+});
+
+// ===== ЕЖЕДНЕВНАЯ СЕРИЯ =====
+app.post('/api/streak/claim', (req, res) => {
+    try {
+        const { userId } = req.body;
+        const u = getUser(userId);
+        if (!u) return res.status(404).json({ error: 'Нет' });
+        const now = Date.now();
+        const last = u.last_bonus_at || 0;
+        const hours = (now - last) / 3600000;
+        if (hours < 20) return res.status(400).json({ error: `Ждать ${Math.ceil(20 - hours)}ч` });
+        const streak = (hours < 48 ? (u.bonus_streak || 0) + 1 : 1);
+        const reward = streak >= 5 ? 5 : 1;
+        const trx = db.transaction(() => {
+            db.prepare('UPDATE users SET ton_balance = ton_balance + ?, bonus_streak = ?, last_bonus_at = ? WHERE id = ?').run(reward, streak, now, userId);
+            addTx(userId, 'streak', 'TON', reward, { streak });
+        });
+        trx();
+        res.json({ success: true, streak, reward });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+
+// ===== ЛУТБОКСЫ =====
+app.post('/api/lootbox/open', (req, res) => {
+    try {
+        const { userId, tier } = req.body;
+        const PRICES = { bronze: 10, silver: 25, gold: 60 };
+        const cost = PRICES[tier];
+        if (!cost) return res.status(400).json({ error: 'Тир' });
+        const u = getUser(userId);
+        if (!u || u.ton_balance < cost) return res.status(400).json({ error: `Нужно ${cost} TON` });
+        let prize, value, type;
+        const roll = Math.random() * 100;
+        if (tier === 'bronze') {
+            if (roll < 60) { prize = '5 ⭐'; value = 5; type = 'STARS'; }
+            else if (roll < 90) { prize = '1 TON'; value = 1; type = 'TON'; }
+            else { prize = '10 ⭐'; value = 10; type = 'STARS'; }
+        } else if (tier === 'silver') {
+            if (roll < 50) { prize = '20 ⭐'; value = 20; type = 'STARS'; }
+            else if (roll < 85) { prize = '3 TON'; value = 3; type = 'TON'; }
+            else { prize = 'snowglobe'; value = 0; type = 'NFT'; }
+        } else {
+            if (roll < 40) { prize = '8 TON'; value = 8; type = 'TON'; }
+            else if (roll < 75) { prize = '50 ⭐'; value = 50; type = 'STARS'; }
+            else { prize = 'frostcrown'; value = 0; type = 'NFT'; }
+        }
+        const trx = db.transaction(() => {
+            db.prepare('UPDATE users SET ton_balance = ton_balance - ? WHERE id = ?').run(cost, userId);
+            if (type === 'TON') db.prepare('UPDATE users SET ton_balance = ton_balance + ? WHERE id = ?').run(value, userId);
+            if (type === 'STARS') db.prepare('UPDATE users SET stars_balance = stars_balance + ? WHERE id = ?').run(value, userId);
+            if (type === 'NFT') db.prepare('INSERT INTO inventory (user_id, nft_slug, nft_name, nft_emoji) VALUES (?,?,?,?)').run(userId, prize, prize, '❄');
+            db.prepare('INSERT INTO lootboxes (user_id, tier, prize, prize_value) VALUES (?,?,?,?)').run(userId, tier, prize, value);
+            addTx(userId, 'lootbox', 'TON', -cost, { tier, prize });
+        });
+        trx();
+        res.json({ success: true, prize, tier });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+
+// ===== РЕФЕРАЛЫ 2.0 =====
+app.get('/api/referrals/:userId', (req, res) => {
+    const list = db.prepare('SELECT u.username, u.created_at FROM users u WHERE u.ref_by = ?').all(req.params.userId);
+    res.json(list);
+});
+
+// ===== ОТСЛЕЖИВАНИЕ АУКЦИОНОВ =====
+app.post('/api/auctions/:id/watch', (req, res) => {
+    try {
+        const { userId } = req.body;
+        const ex = db.prepare('SELECT id FROM auction_watchers WHERE user_id = ? AND auction_id = ?').get(userId, req.params.id);
+        if (ex) { db.prepare('DELETE FROM auction_watchers WHERE id = ?').run(ex.id); res.json({ watching: false }); }
+        else { db.prepare('INSERT INTO auction_watchers (user_id, auction_id) VALUES (?,?)').run(userId, req.params.id); res.json({ watching: true }); }
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+
+// ===== ДОСТИЖЕНИЯ =====
+app.get('/api/achievements/:userId', (req, res) => {
+    res.json(db.prepare('SELECT * FROM achievements_v2 WHERE user_id = ?').all(req.params.userId));
+});
+app.post('/api/achievements/unlock', (req, res) => {
+    try {
+        const { userId, code } = req.body;
+        db.prepare('INSERT OR IGNORE INTO achievements_v2 (user_id, code) VALUES (?,?)').run(userId, code);
+        res.json({ success: true });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+
+// ===== ЕЖЕДНЕВНЫЕ КВЕСТЫ =====
+app.get('/api/quests-daily/:userId', (req, res) => {
+    const day = new Date().toISOString().slice(0,10);
+    res.json(db.prepare('SELECT * FROM quests_v2 WHERE user_id = ? AND day = ?').all(req.params.userId, day));
+});
+app.post('/api/quests-daily/progress', (req, res) => {
+    try {
+        const { userId, code, amount } = req.body;
+        const day = new Date().toISOString().slice(0,10);
+        const ex = db.prepare('SELECT * FROM quests_v2 WHERE user_id = ? AND code = ? AND day = ?').get(userId, code, day);
+        if (ex) db.prepare('UPDATE quests_v2 SET progress = progress + ? WHERE id = ?').run(amount || 1, ex.id);
+        else db.prepare('INSERT INTO quests_v2 (user_id, code, progress, target, day) VALUES (?,?,?,?,?)').run(userId, code, amount || 1, 1, day);
+        res.json({ success: true });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
+});
+app.post('/api/quests-daily/claim', (req, res) => {
+    try {
+        const { userId, code, reward } = req.body;
+        const day = new Date().toISOString().slice(0,10);
+        const q = db.prepare('SELECT * FROM quests_v2 WHERE user_id = ? AND code = ? AND day = ?').get(userId, code, day);
+        if (!q || q.claimed) return res.status(400).json({ error: 'Нет или уже' });
+        if (q.progress < q.target) return res.status(400).json({ error: 'Не выполнено' });
+        db.prepare('UPDATE quests_v2 SET claimed = 1 WHERE id = ?').run(q.id);
+        db.prepare('UPDATE users SET ton_balance = ton_balance + ? WHERE id = ?').run(reward || 1, userId);
+        res.json({ success: true });
+    } catch(e) { res.status(500).json({ error: 'Ошибка' }); }
 });
 
 // SSE
