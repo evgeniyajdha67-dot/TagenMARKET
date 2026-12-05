@@ -33,6 +33,9 @@ body { background:radial-gradient(circle at 50% -10%, var(--hero1) 0%, var(--bg)
 @keyframes levitate { 0%,100%{transform:translateY(0) rotateZ(-2deg)} 50%{transform:translateY(-10px) rotateZ(2deg)} }
 @keyframes mergeToCenter { 0%{transform:translate(var(--x),-50%) rotateY(0deg) scale(1);opacity:1} 100%{transform:translate(-50%,-50%) rotateY(360deg) scale(.2);opacity:0} }
 @keyframes resultPulse { 0%,100%{box-shadow:0 0 40px rgba(255,215,122,.5)} 50%{box-shadow:0 0 80px rgba(255,215,122,.9)} }
+@keyframes rotate3d { 0%{transform:rotateY(0deg)} 100%{transform:rotateY(360deg)} }
+@keyframes shine { 0%{background-position:-200% center} 100%{background-position:200% center} }
+@keyframes cardFloat { 0%,100%{transform:translateY(0) rotateZ(0deg)} 50%{transform:translateY(-4px) rotateZ(1deg)} }
 
 .section { display:none; animation:fadeUp .45s ease both; }
 .section.active { display:block; }
@@ -85,8 +88,8 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .empty-cta { display:inline-block; margin-top:10px; padding:9px 16px; background:var(--accent); color:#fff; border:none; border-radius:11px; font-size:12px; font-weight:700; cursor:pointer; transition:all .25s; }
 .empty-cta:hover { transform:scale(1.05); }
 
-.modal { display:none; position:fixed; inset:0; z-index:50; background:rgba(3,6,14,0.86); align-items:center; justify-content:center; padding:16px; animation:fadeIn .3s ease both; backdrop-filter:blur(4px); }
-.modal-box { background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--border); border-radius:24px; padding:22px; width:100%; max-width:380px; text-align:center; max-height:90vh; overflow-y:auto; animation:pop .35s cubic-bezier(.2,.8,.2,1) both; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(108,196,255,.08), inset 0 1px 0 rgba(255,255,255,.06); }
+.modal { display:none; position:fixed; inset:0; z-index:50; background:rgba(3,6,14,0.86); align-items:center; justify-content:center; padding:16px; animation:fadeIn .3s ease both; backdrop-filter:blur(4px); perspective:1200px; }
+.modal-box { background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--border); border-radius:24px; padding:22px; width:100%; max-width:380px; text-align:center; max-height:90vh; overflow-y:auto; animation:pop .35s cubic-bezier(.2,.8,.2,1) both; box-shadow:0 20px 60px rgba(0,0,0,.6), 0 0 0 1px rgba(108,196,255,.08), inset 0 1px 0 rgba(255,255,255,.06); transform-style:preserve-3d; }
 .m-input { width:100%; background:var(--card); border:1px solid var(--border); color:#fff; padding:12px 13px; border-radius:12px; font-size:14px; margin-bottom:10px; outline:none; text-align:center; transition:border-color .25s, box-shadow .25s; box-shadow:inset 0 2px 4px rgba(0,0,0,.3); }
 .m-input:focus { border-color:var(--blue); box-shadow:0 0 0 3px rgba(108,196,255,.15), inset 0 2px 4px rgba(0,0,0,.3); }
 
@@ -269,27 +272,59 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .quest-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--cyan)); border-radius:3px; transition:width .6s cubic-bezier(.2,.8,.2,1); }
 
 /* ===== 3D КРАФТ ===== */
-.craft-scene { perspective:1200px; height:260px; position:relative; margin:10px 0; }
-.craft-card { position:absolute; left:50%; top:50%; width:84px; height:84px; border-radius:14px; background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px; transform-style:preserve-3d; transition:all .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 10px 24px rgba(0,0,0,.5); }
-.craft-card img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
-.craft-card.slot-0 { transform:translate(-160px,-50%) rotateY(-25deg); }
-.craft-card.slot-1 { transform:translate(-50%,-50%) rotateY(0deg); }
-.craft-card.slot-2 { transform:translate(60px,-50%) rotateY(25deg); }
+.craft-scene { perspective:1400px; height:300px; position:relative; margin:10px 0; }
+.craft-card {
+    position:absolute; left:50%; top:50%;
+    width:100px; height:100px;
+    border-radius:16px;
+    background:linear-gradient(160deg,var(--card),var(--panel));
+    border:2px solid var(--border);
+    display:flex; align-items:center; justify-content:center;
+    font-size:38px;
+    transform-style:preserve-3d;
+    transition:all .8s cubic-bezier(.2,.8,.2,1);
+    box-shadow:0 14px 30px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+    overflow:hidden;
+}
+.craft-card img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
+.craft-card.slot-0 { transform:translate(-180px,-50%) rotateY(-30deg) rotateX(6deg); }
+.craft-card.slot-1 { transform:translate(-50%,-50%) rotateY(0deg) rotateX(0deg); }
+.craft-card.slot-2 { transform:translate(80px,-50%) rotateY(30deg) rotateX(6deg); }
 .craft-card.merge { animation:mergeToCenter .8s cubic-bezier(.2,.8,.2,1) forwards; }
-.craft-result { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0); width:110px; height:110px; border-radius:18px; background:radial-gradient(circle,rgba(255,215,122,.3),transparent 70%); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:50px; box-shadow:0 0 60px rgba(255,215,122,.6); transition:all .6s cubic-bezier(.2,.8,.2,1); z-index:5; }
+.craft-result {
+    position:absolute; left:50%; top:50%;
+    transform:translate(-50%,-50%) scale(0);
+    width:140px; height:140px;
+    border-radius:20px;
+    background:radial-gradient(circle,rgba(255,215,122,.3),transparent 70%);
+    border:3px solid var(--gold);
+    display:flex; align-items:center; justify-content:center;
+    font-size:50px;
+    box-shadow:0 0 60px rgba(255,215,122,.6);
+    transition:all .6s cubic-bezier(.2,.8,.2,1);
+    z-index:5;
+    overflow:hidden;
+}
+.craft-result img { width:100%; height:100%; object-fit:cover; border-radius:18px; }
 .craft-result.show { transform:translate(-50%,-50%) scale(1); animation:resultPulse 1.2s ease-in-out infinite; }
 .craft-flash { position:fixed; inset:0; background:radial-gradient(circle,#fff,transparent 70%); opacity:0; pointer-events:none; z-index:60; transition:opacity .3s; }
 .craft-flash.on { opacity:1; }
 
-.craft-avail { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:220px; overflow-y:auto; margin-bottom:10px; padding:2px; }
+.craft-avail { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:220px; overflow-y:auto; margin-bottom:10px; padding:2px; perspective:800px; }
 .craft-avail .empty { grid-column:1/-1; padding:20px; }
-.craft-pick { background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); border-radius:12px; padding:6px; cursor:pointer; text-align:center; transition:all .25s; position:relative; box-shadow:0 2px 0 rgba(0,0,0,.3); }
-.craft-pick:hover { border-color:var(--blue); transform:translateY(-2px); }
-.craft-pick.active { border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,215,122,.3), 0 4px 14px rgba(255,215,122,.25); background:linear-gradient(160deg,rgba(255,215,122,.12),var(--card)); }
+.craft-pick { background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); border-radius:12px; padding:6px; cursor:pointer; text-align:center; transition:all .3s; position:relative; box-shadow:0 4px 0 rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.05); transform-style:preserve-3d; }
+.craft-pick:hover { border-color:var(--blue); transform:translateY(-3px) rotateX(4deg); box-shadow:0 8px 0 rgba(0,0,0,.3), 0 12px 24px rgba(108,196,255,.2); }
+.craft-pick.active { border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,215,122,.3), 0 6px 0 rgba(0,0,0,.3), 0 12px 26px rgba(255,215,122,.25); background:linear-gradient(160deg,rgba(255,215,122,.12),var(--card)); }
 .craft-pick img { width:100%; height:60px; object-fit:cover; border-radius:8px; margin-bottom:4px; background:#0d1a2e; }
 .craft-pick .pick-name { font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px; }
 .craft-pick .pick-count { font-size:9px; color:var(--gold); font-weight:800; }
 .craft-pick .pick-count.ok { color:var(--green); }
+
+/* Фоны для карточек в крафте */
+.craft-pick.cat-winter, .craft-card.cat-winter { background:linear-gradient(160deg,#1a3a5e,#0d1a2e); border-color:#3a6ea8; }
+.craft-pick.cat-rare, .craft-card.cat-rare { background:linear-gradient(160deg,#4a2c5a,#1a0f26); border-color:#8a5ac0; }
+.craft-pick.cat-top, .craft-card.cat-top { background:linear-gradient(160deg,#5a3a1f,#2a1808); border-color:var(--gold); box-shadow:0 4px 0 rgba(0,0,0,.3), 0 0 18px rgba(255,215,122,.25); }
+.craft-pick.cat-classic, .craft-card.cat-classic { background:linear-gradient(160deg,#1a2a3e,#0a1520); border-color:#3a5a7a; }
 
 .craft-selected { display:flex; align-items:center; gap:10px; background:rgba(255,215,122,.08); border:1px solid var(--gold); border-radius:12px; padding:10px; margin-bottom:10px; text-align:left; }
 .craft-selected-img { width:48px; height:48px; border-radius:10px; overflow:hidden; background:#0d1a2e; flex-shrink:0; }
@@ -299,13 +334,19 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 
 /* ===== 3D ТРЕЙД ===== */
 .trade-scene { perspective:1000px; height:240px; position:relative; margin:10px 0; }
-.trade-side { position:absolute; top:50%; width:90px; height:90px; border-radius:16px; background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:40px; transition:all .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 10px 24px rgba(0,0,0,.5); }
+.trade-side { position:absolute; top:50%; width:100px; height:100px; border-radius:16px; background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:40px; transition:all .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 12px 28px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08); overflow:hidden; }
 .trade-side img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
-.trade-left { left:20px; transform:translateY(-50%) rotateY(15deg); }
-.trade-right { right:20px; transform:translateY(-50%) rotateY(-15deg); }
-.trade-left.swap { transform:translateY(-50%) translateX(120px) rotateY(0deg); }
-.trade-right.swap { transform:translateY(-50%) translateX(-120px) rotateY(0deg); }
+.trade-left { left:20px; transform:translateY(-50%) rotateY(18deg) rotateX(4deg); }
+.trade-right { right:20px; transform:translateY(-50%) rotateY(-18deg) rotateX(4deg); }
+.trade-left.swap { transform:translateY(-50%) translateX(120px) rotateY(0deg) rotateX(0deg); }
+.trade-right.swap { transform:translateY(-50%) translateX(-120px) rotateY(0deg) rotateX(0deg); }
 .trade-arrow { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:28px; color:var(--gold); animation:floaty 1.5s ease-in-out infinite; }
+
+/* ===== 3D ФОНЫ NFT ===== */
+.cat-winter { background:radial-gradient(circle at 30% 20%,#3a7ac8,#0d1a2e 70%); }
+.cat-rare { background:radial-gradient(circle at 30% 20%,#8a5ac0,#1a0f26 70%); }
+.cat-top { background:radial-gradient(circle at 30% 20%,#ffb84d,#2a1808 70%); }
+.cat-classic { background:radial-gradient(circle at 30% 20%,#3a8a7a,#0a1520 70%); }
 
 @media (max-width:860px) { .grid { grid-template-columns:repeat(3,1fr); } .mech-grid { grid-template-columns:1fr; } .pass-levels { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); gap:9px; } .card-img { height:110px; } .wallet-cards { grid-template-columns:1fr; } .b-nav-btn { font-size:10px; padding:5px 3px; } .roulette-prizes { grid-template-columns:repeat(2,1fr); } .pass-levels { grid-template-columns:repeat(2,1fr); } }
@@ -506,7 +547,7 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 <div class="modal" id="profileEditModal"><div class="modal-box"><h3>✏️ Настроить профиль</h3><div style="display:flex;justify-content:center;margin-bottom:12px"><input type="text" id="editAvatar" maxlength="2" placeholder="❄" style="width:60px;height:60px;text-align:center;font-size:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:#fff;outline:none"></div><input type="text" class="m-input" id="editBio" placeholder="Био (до 200)" maxlength="200"><button class="btn-primary" onclick="saveProfile()" style="width:100%;margin-bottom:8px">Сохранить</button><button class="btn-glass" onclick="closeM('profileEditModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="pinModal"><div class="modal-box" style="max-width:450px"><h3>📌 Закрепить NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">До 5 NFT. Отображаются вокруг аватара.</p><div class="grid" id="pinGrid" style="grid-template-columns:repeat(3,1fr)"></div><button class="btn-glass" onclick="closeM('pinModal')" style="width:100%;margin-top:10px">Закрыть</button></div></div>
 <div class="modal" id="winterCaseModal"><div class="modal-box"><h3>❄ Зимний кейс</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">5 TON. Внутри: 10⭐ / 25⭐ / 2 TON / редкий NFT.</p><button class="btn-primary" onclick="doWinterCase()" style="width:100%;margin-bottom:8px">Открыть</button><button class="btn-glass" onclick="closeM('winterCaseModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="craftModal"><div class="modal-box" style="max-width:500px"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 редкий. Выбери NFT из инвентаря.</p><div class="craft-scene" id="craftScene"></div><div class="craft-avail" id="craftAvail"></div><div class="craft-selected" id="craftSelected" style="display:none"><div class="craft-selected-img" id="craftSelectedImg"></div><div class="craft-selected-info"><div class="craft-selected-name" id="craftSelectedName"></div><div class="craft-selected-count" id="craftSelectedCount"></div></div></div><button class="btn-primary" id="craftBtn" onclick="startCraft()" style="width:100%;margin-bottom:8px" disabled>Выбери NFT</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="craftModal"><div class="modal-box" style="max-width:520px"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 случайный. Шансы: 60% обычный, 30% редкий, 10% топ.</p><div class="craft-scene" id="craftScene"></div><div class="craft-avail" id="craftAvail"></div><div class="craft-selected" id="craftSelected" style="display:none"><div class="craft-selected-img" id="craftSelectedImg"></div><div class="craft-selected-info"><div class="craft-selected-name" id="craftSelectedName"></div><div class="craft-selected-count" id="craftSelectedCount"></div></div></div><button class="btn-primary" id="craftBtn" onclick="startCraft()" style="width:100%;margin-bottom:8px" disabled>Выбери NFT</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
 <div class="craft-flash" id="craftFlash"></div>
 <div class="modal" id="tradeAnimModal"><div class="modal-box" style="max-width:460px"><h3>🔄 Обмен NFT</h3><div class="trade-scene" id="tradeScene"><div class="trade-side trade-left" id="tradeLeft"></div><div class="trade-arrow">⇄</div><div class="trade-side trade-right" id="tradeRight"></div></div><div id="tradeResult" style="font-size:14px;color:var(--gold);font-weight:800;margin:10px 0;min-height:24px"></div><button class="btn-glass" onclick="closeM('tradeAnimModal')" style="width:100%">Закрыть</button></div></div>
 <div class="modal" id="alertModal"><div class="modal-box"><h3>🔔 Алерт цены</h3><input type="text" class="m-input" id="alertSlug" placeholder="Slug"><input type="number" class="m-input" id="alertPrice" placeholder="Цена TON"><button class="btn-primary" onclick="createAlert()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('alertModal')" style="width:100%">Отмена</button></div></div>
@@ -684,6 +725,14 @@ function imgUrl(slug,n){ return `https://nft.fragment.com/gift/${encodeURICompon
 function imgTag(slug,emoji){ const urls = IMG_NUMS.map(n=>imgUrl(slug,n)); return `<img src="${urls[0]}" loading="lazy" data-slug="${slug}" data-idx="0" onerror="window.__imgFallback(this)"><span class="card-emoji" style="display:none">${emoji}</span>`; }
 window.__imgFallback = function(img){ const slug = img.dataset.slug; let idx = parseInt(img.dataset.idx || '0', 10) + 1; const urls = IMG_NUMS.map(n=>imgUrl(slug,n)); if (idx < urls.length) { img.dataset.idx = idx; img.src = urls[idx]; } else { img.style.display = 'none'; if (img.nextElementSibling) img.nextElementSibling.style.display = 'block'; } };
 function roleBadge(role) { if(role==='super') return '<span class="role-badge role-super">SUPER</span>'; if(role==='moder') return '<span class="role-badge role-moder">MODER</span>'; return ''; }
+function catClass(slug) {
+    const g = gifts.find(x=>x.slug===slug);
+    if(!g) return 'cat-classic';
+    if(g.cat==='winter') return 'cat-winter';
+    if(g.cat==='rare') return 'cat-rare';
+    if(['frostcrown','goldenstar','aurorabear','winterowl','cosmicpearl','royalgoblet'].includes(slug)) return 'cat-top';
+    return 'cat-classic';
+}
 
 /* ===== НАВИГАЦИЯ ===== */
 function goTab(t) {
@@ -934,7 +983,7 @@ async function openCraft() {
         box.innerHTML = '<div class="empty">Нет 3 одинаковых NFT.<br>Купи на рынке или скрафти из других.</div>';
     } else {
         box.innerHTML = available.map(s => `
-            <div class="craft-pick" data-slug="${s}" onclick="pickCraft('${s}', ${counts[s]}, '${(names[s]||'').replace(/'/g,"\\'")}', '${emojis[s]||'❄'}')">
+            <div class="craft-pick ${catClass(s)}" data-slug="${s}" onclick="pickCraft('${s}', ${counts[s]}, '${(names[s]||'').replace(/'/g,"\\'")}', '${emojis[s]||'❄'}')">
                 <img src="${imgUrl(s,1)}" onerror="this.style.display='none';this.parentElement.querySelector('.pick-name').innerText='${emojis[s]||'❄'}'">
                 <div class="pick-name">${names[s]}</div>
                 <div class="pick-count ok">×${counts[s]}</div>
@@ -962,11 +1011,11 @@ async function startCraft() {
     const slug = craftSelectedSlug;
     const scene = document.getElementById('craftScene');
     scene.innerHTML = '';
-    const urls = [0,1,2].map(i => imgUrl(slug, 1));
+    const cat = catClass(slug);
     for (let i=0; i<3; i++) {
         const card = document.createElement('div');
-        card.className = 'craft-card slot-'+i;
-        card.innerHTML = `<img src="${urls[i]}" onerror="this.style.display='none'">`;
+        card.className = 'craft-card slot-'+i+' '+cat;
+        card.innerHTML = `<img src="${imgUrl(slug,1)}" onerror="this.style.display='none'">`;
         scene.appendChild(card);
     }
     document.getElementById('craftAvail').style.opacity = '0.3';
@@ -978,7 +1027,7 @@ async function startCraft() {
     await new Promise(r => setTimeout(r, 600));
     for (let i=0; i<3; i++) {
         const card = scene.children[i];
-        card.style.setProperty('--x', i===0?'-160px':(i===1?'-50%':'60px'));
+        card.style.setProperty('--x', i===0?'-180px':(i===1?'-50%':'80px'));
         card.classList.add('merge');
     }
     await new Promise(r => setTimeout(r, 800));
@@ -1002,7 +1051,7 @@ async function startCraft() {
         closeM('craftModal');
         return;
     }
-    result.innerHTML = `<img src="${imgUrl(d.result,1)}" style="width:100%;height:100%;object-fit:cover;border-radius:16px" onerror="this.parentElement.innerText='❄'">`;
+    result.innerHTML = `<img src="${imgUrl(d.result,1)}" onerror="this.parentElement.innerText='❄'">`;
     toast('⚒ Скрафчено: '+d.result);
     refreshBalance(); loadProfile();
     setTimeout(()=>{ closeM('craftModal'); scene.innerHTML=''; craftSelectedSlug=null; }, 1800);
@@ -1028,6 +1077,8 @@ async function showTradeAnim(mySlug, theirSlug, toUser) {
     const left = document.getElementById('tradeLeft');
     const right = document.getElementById('tradeRight');
     const res = document.getElementById('tradeResult');
+    left.className = 'trade-side trade-left '+catClass(mySlug);
+    right.className = 'trade-side trade-right '+catClass(theirSlug);
     left.innerHTML = `<img src="${imgUrl(mySlug,1)}" onerror="this.parentElement.innerText='❄'">`;
     right.innerHTML = `<img src="${imgUrl(theirSlug,1)}" onerror="this.parentElement.innerText='❄'">`;
     res.innerText = '';
@@ -1234,7 +1285,7 @@ async function loadInventory() {
     if(!inv.length){ g.innerHTML='<div class="empty">Нет NFT. Купите на рынке.<br><button class="empty-cta" onclick="goTab(\'market\')">На рынок →</button></div>'; return; }
     g.innerHTML = inv.map(i=>`
         <div class="card">
-            <div class="card-img">${imgTag(i.nft_slug,i.nft_emoji)}</div>
+            <div class="card-img ${catClass(i.nft_slug)}">${imgTag(i.nft_slug,i.nft_emoji)}</div>
             <h3>${i.nft_name}</h3>
             <div class="card-tag">ID: ${i.id}</div>
             <div class="row">
@@ -1329,7 +1380,7 @@ function renderMarket() {
         const boosted = l.boosted_until && l.boosted_until > Date.now();
         return `<div class="card">
             ${boosted?'<div class="badge-top">🔥 ТОП</div>':''}
-            <div class="card-img">${imgTag(l.nft_slug,l.nft_emoji)}</div>
+            <div class="card-img ${catClass(l.nft_slug)}">${imgTag(l.nft_slug,l.nft_emoji)}</div>
             <h3>${l.nft_name}</h3>
             <div class="card-tag"><span class="seller-link" onclick="openSeller(${l.seller_id})">${l.seller_name}</span>${l.seller_verified?' ✅':''}</div>
             <div class="card-price">${l.price} ${curIcon}</div>
@@ -1462,7 +1513,7 @@ async function loadAuctions() {
         const cur = a.currency==='TON'?'💎':'⭐';
         const minStep = (a.current_bid*1.05).toFixed(2);
         return `<div class="card">
-            <div class="card-img">${imgTag(a.nft_slug,a.nft_emoji)}</div>
+            <div class="card-img ${catClass(a.nft_slug)}">${imgTag(a.nft_slug,a.nft_emoji)}</div>
             <h3>${a.nft_name} ${a.is_urgent?'⚡':''} ${a.currency==='TON'?'❄':''}</h3>
             <div class="card-tag"><span class="seller-link" onclick="openSeller(${a.seller_id})">${a.seller_name}</span> • ${timer} • ${a.bids_count} ставок</div>
             <div class="card-price">${a.current_bid} ${cur}</div>
