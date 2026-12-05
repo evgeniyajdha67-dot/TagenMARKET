@@ -31,6 +31,8 @@ body { background:radial-gradient(circle at 50% -10%, var(--hero1) 0%, var(--bg)
 @keyframes spinPulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
 @keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
 @keyframes levitate { 0%,100%{transform:translateY(0) rotateZ(-2deg)} 50%{transform:translateY(-10px) rotateZ(2deg)} }
+@keyframes mergeToCenter { 0%{transform:translate(var(--x),-50%) rotateY(0deg) scale(1);opacity:1} 100%{transform:translate(-50%,-50%) rotateY(360deg) scale(.2);opacity:0} }
+@keyframes resultPulse { 0%,100%{box-shadow:0 0 40px rgba(255,215,122,.5)} 50%{box-shadow:0 0 80px rgba(255,215,122,.9)} }
 
 .section { display:none; animation:fadeUp .45s ease both; }
 .section.active { display:block; }
@@ -48,8 +50,9 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 
 .btn-primary, .btn-glass, .btn-spin { border:none; padding:12px 18px; border-radius:13px; font-size:13.5px; font-weight:700; cursor:pointer; transition:all .28s cubic-bezier(.2,.8,.2,1); position:relative; overflow:hidden; box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.15); }
 .btn-primary { background:linear-gradient(160deg,var(--accent),var(--accent2)); color:#fff; box-shadow:0 4px 0 #1f3d63, 0 8px 20px rgba(74,168,255,.35), inset 0 1px 0 rgba(255,255,255,.25); }
-.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 0 #1f3d63, 0 12px 28px rgba(74,168,255,.45), inset 0 1px 0 rgba(255,255,255,.3); }
-.btn-primary:active { transform:translateY(2px); box-shadow:0 1px 0 #1f3d63, 0 4px 12px rgba(74,168,255,.35); }
+.btn-primary:hover:not(:disabled) { transform:translateY(-2px); box-shadow:0 6px 0 #1f3d63, 0 12px 28px rgba(74,168,255,.45), inset 0 1px 0 rgba(255,255,255,.3); }
+.btn-primary:disabled { opacity:.5; cursor:not-allowed; }
+.btn-primary:active:not(:disabled) { transform:translateY(2px); box-shadow:0 1px 0 #1f3d63, 0 4px 12px rgba(74,168,255,.35); }
 .btn-glass { background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03)); border:1px solid rgba(255,255,255,.18); color:#fff; }
 .btn-glass:hover { background:rgba(255,255,255,.14); transform:translateY(-1px); }
 .btn-spin { background:linear-gradient(160deg,#ff7a4d,#ffd77a); color:#0a0a0a; box-shadow:0 4px 0 #8a4212, 0 8px 20px rgba(255,160,80,.35), inset 0 1px 0 rgba(255,255,255,.35); }
@@ -66,13 +69,6 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .card h3 { font-size:14px; margin-bottom:4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
 .card-tag { font-size:11px; color:var(--muted); margin-bottom:8px; }
 .card-price { font-size:14px; font-weight:800; color:var(--gold); margin-bottom:8px; text-shadow:0 0 14px rgba(255,215,122,.35); }
-
-.fav-btn, .watch-btn { position:absolute; width:28px; height:28px; border-radius:50%; background:rgba(11,18,32,0.85); border:1px solid var(--border); color:#fff; cursor:pointer; z-index:3; font-size:13px; transition:all .25s; box-shadow:0 2px 0 rgba(0,0,0,.4); }
-.fav-btn { top:8px; right:8px; }
-.watch-btn { top:8px; left:8px; }
-.fav-btn:hover, .watch-btn:hover { transform:scale(1.15); border-color:var(--blue); }
-.badge-top { position:absolute; top:8px; left:8px; z-index:3; background:linear-gradient(90deg,#ff6b35,#ffd77a); color:#000; font-size:9px; font-weight:900; padding:3px 7px; border-radius:7px; animation:twinkle 1.6s ease-in-out infinite; box-shadow:0 3px 10px rgba(255,120,50,.5); }
-.badge-verif { display:inline-block; background:var(--accent); color:#fff; font-size:9px; padding:1px 5px; border-radius:4px; margin-left:4px; }
 
 .row { display:flex; gap:6px; margin-top:6px; flex-wrap:wrap; }
 .row button { flex:1; min-width:60px; padding:8px 4px; border-radius:9px; font-size:11px; font-weight:700; border:none; cursor:pointer; transition:all .25s ease; box-shadow:0 2px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1); }
@@ -262,162 +258,54 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 .pass-level button { width:100%; margin-top:6px; padding:5px; border-radius:8px; font-size:10px; font-weight:700; border:none; cursor:pointer; background:var(--accent); color:#fff; }
 .pass-level button:disabled { background:var(--border); color:var(--muted); cursor:not-allowed; }
 
+/* ===== КВЕСТЫ ===== */
+.quest-row { display:flex; align-items:center; justify-content:space-between; background:linear-gradient(160deg,var(--panel),var(--card)); border:1px solid var(--border); border-radius:12px; padding:11px 13px; margin-bottom:8px; box-shadow:0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05); transition:all .3s; }
+.quest-row.done { border-color:var(--green); background:linear-gradient(160deg,rgba(74,222,128,.12),var(--card)); box-shadow:0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(74,222,128,.2); }
+.quest-row .q-title { flex:1; font-size:12.5px; }
+.quest-row .q-progress { font-size:11px; color:var(--muted); margin-top:3px; }
+.quest-row .q-reward { color:var(--gold); font-weight:800; font-size:12px; margin-left:8px; }
+.quest-row .q-btn { background:linear-gradient(160deg,var(--accent),var(--accent2)); border:none; color:#fff; padding:6px 12px; border-radius:9px; font-size:11px; font-weight:700; cursor:pointer; box-shadow:0 2px 0 #1f3d63; transition:all .25s; }
+.quest-bar { height:5px; background:rgba(0,0,0,.4); border-radius:3px; overflow:hidden; margin-top:5px; }
+.quest-bar-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--cyan)); border-radius:3px; transition:width .6s cubic-bezier(.2,.8,.2,1); }
+
 /* ===== 3D КРАФТ ===== */
-.craft-scene {
-    perspective: 1200px;
-    height: 260px;
-    position: relative;
-    margin: 10px 0;
-}
-.craft-card {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 84px;
-    height: 84px;
-    border-radius: 14px;
-    background: linear-gradient(160deg,var(--card),var(--panel));
-    border: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 38px;
-    transform-style: preserve-3d;
-    transition: all .8s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 10px 24px rgba(0,0,0,.5);
-}
-.craft-card img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
-.craft-card.slot-0 { transform: translate(-160px, -50%) rotateY(-25deg); }
-.craft-card.slot-1 { transform: translate(-50%, -50%) rotateY(0deg); }
-.craft-card.slot-2 { transform: translate(60px, -50%) rotateY(25deg); }
-.craft-card.merge {
-    animation: mergeToCenter .8s cubic-bezier(.2,.8,.2,1) forwards;
-}
-@keyframes mergeToCenter {
-    0% { transform: translate(var(--x), -50%) rotateY(0deg) scale(1); opacity: 1; }
-    100% { transform: translate(-50%, -50%) rotateY(360deg) scale(0.2); opacity: 0; }
-}
-.craft-result {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%) scale(0);
-    width: 110px;
-    height: 110px;
-    border-radius: 18px;
-    background: radial-gradient(circle, rgba(255,215,122,.3), transparent 70%);
-    border: 3px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 50px;
-    box-shadow: 0 0 60px rgba(255,215,122,.6);
-    transition: all .6s cubic-bezier(.2,.8,.2,1);
-    z-index: 5;
-}
-.craft-result.show {
-    transform: translate(-50%, -50%) scale(1);
-    animation: resultPulse 1.2s ease-in-out infinite;
-}
-@keyframes resultPulse {
-    0%,100% { box-shadow: 0 0 40px rgba(255,215,122,.5); }
-    50% { box-shadow: 0 0 80px rgba(255,215,122,.9); }
-}
-.craft-flash {
-    position: fixed;
-    inset: 0;
-    background: radial-gradient(circle, #fff, transparent 70%);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 60;
-    transition: opacity .3s;
-}
-.craft-flash.on { opacity: 1; }
+.craft-scene { perspective:1200px; height:260px; position:relative; margin:10px 0; }
+.craft-card { position:absolute; left:50%; top:50%; width:84px; height:84px; border-radius:14px; background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:38px; transform-style:preserve-3d; transition:all .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 10px 24px rgba(0,0,0,.5); }
+.craft-card img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
+.craft-card.slot-0 { transform:translate(-160px,-50%) rotateY(-25deg); }
+.craft-card.slot-1 { transform:translate(-50%,-50%) rotateY(0deg); }
+.craft-card.slot-2 { transform:translate(60px,-50%) rotateY(25deg); }
+.craft-card.merge { animation:mergeToCenter .8s cubic-bezier(.2,.8,.2,1) forwards; }
+.craft-result { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) scale(0); width:110px; height:110px; border-radius:18px; background:radial-gradient(circle,rgba(255,215,122,.3),transparent 70%); border:3px solid var(--gold); display:flex; align-items:center; justify-content:center; font-size:50px; box-shadow:0 0 60px rgba(255,215,122,.6); transition:all .6s cubic-bezier(.2,.8,.2,1); z-index:5; }
+.craft-result.show { transform:translate(-50%,-50%) scale(1); animation:resultPulse 1.2s ease-in-out infinite; }
+.craft-flash { position:fixed; inset:0; background:radial-gradient(circle,#fff,transparent 70%); opacity:0; pointer-events:none; z-index:60; transition:opacity .3s; }
+.craft-flash.on { opacity:1; }
+
+.craft-avail { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; max-height:220px; overflow-y:auto; margin-bottom:10px; padding:2px; }
+.craft-avail .empty { grid-column:1/-1; padding:20px; }
+.craft-pick { background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); border-radius:12px; padding:6px; cursor:pointer; text-align:center; transition:all .25s; position:relative; box-shadow:0 2px 0 rgba(0,0,0,.3); }
+.craft-pick:hover { border-color:var(--blue); transform:translateY(-2px); }
+.craft-pick.active { border-color:var(--gold); box-shadow:0 0 0 2px rgba(255,215,122,.3), 0 4px 14px rgba(255,215,122,.25); background:linear-gradient(160deg,rgba(255,215,122,.12),var(--card)); }
+.craft-pick img { width:100%; height:60px; object-fit:cover; border-radius:8px; margin-bottom:4px; background:#0d1a2e; }
+.craft-pick .pick-name { font-size:10px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:2px; }
+.craft-pick .pick-count { font-size:9px; color:var(--gold); font-weight:800; }
+.craft-pick .pick-count.ok { color:var(--green); }
+
+.craft-selected { display:flex; align-items:center; gap:10px; background:rgba(255,215,122,.08); border:1px solid var(--gold); border-radius:12px; padding:10px; margin-bottom:10px; text-align:left; }
+.craft-selected-img { width:48px; height:48px; border-radius:10px; overflow:hidden; background:#0d1a2e; flex-shrink:0; }
+.craft-selected-img img { width:100%; height:100%; object-fit:cover; }
+.craft-selected-name { font-size:13px; font-weight:800; margin-bottom:2px; }
+.craft-selected-count { font-size:11px; color:var(--muted); }
 
 /* ===== 3D ТРЕЙД ===== */
-.trade-scene {
-    perspective: 1000px;
-    height: 240px;
-    position: relative;
-    margin: 10px 0;
-}
-.trade-side {
-    position: absolute;
-    top: 50%;
-    width: 90px;
-    height: 90px;
-    border-radius: 16px;
-    background: linear-gradient(160deg,var(--card),var(--panel));
-    border: 2px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 40px;
-    transition: all .8s cubic-bezier(.2,.8,.2,1);
-    box-shadow: 0 10px 24px rgba(0,0,0,.5);
-}
-.trade-side img { width: 100%; height: 100%; object-fit: cover; border-radius: 14px; }
-.trade-left { left: 20px; transform: translateY(-50%) rotateY(15deg); }
-.trade-right { right: 20px; transform: translateY(-50%) rotateY(-15deg); }
-.trade-left.swap { transform: translateY(-50%) translateX(120px) rotateY(0deg); }
-.trade-right.swap { transform: translateY(-50%) translateX(-120px) rotateY(0deg); }
-.trade-arrow {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 28px;
-    color: var(--gold);
-    animation: floaty 1.5s ease-in-out infinite;
-}
-
-/* ===== КВЕСТЫ ===== */
-.quest-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: linear-gradient(160deg,var(--panel),var(--card));
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 11px 13px;
-    margin-bottom: 8px;
-    box-shadow: 0 3px 0 rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
-    transition: all .3s;
-}
-.quest-row.done {
-    border-color: var(--green);
-    background: linear-gradient(160deg,rgba(74,222,128,.12),var(--card));
-    box-shadow: 0 3px 0 rgba(0,0,0,.35), 0 0 18px rgba(74,222,128,.2);
-}
-.quest-row .q-title { flex: 1; font-size: 12.5px; }
-.quest-row .q-progress { font-size: 11px; color: var(--muted); margin-top: 3px; }
-.quest-row .q-reward { color: var(--gold); font-weight: 800; font-size: 12px; margin-left: 8px; }
-.quest-row .q-btn {
-    background: linear-gradient(160deg,var(--accent),var(--accent2));
-    border: none;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 9px;
-    font-size: 11px;
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: 0 2px 0 #1f3d63;
-    transition: all .25s;
-}
-.quest-row .q-btn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; box-shadow: none; }
-.quest-bar {
-    height: 5px;
-    background: rgba(0,0,0,.4);
-    border-radius: 3px;
-    overflow: hidden;
-    margin-top: 5px;
-}
-.quest-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg,var(--accent),var(--cyan));
-    border-radius: 3px;
-    transition: width .6s cubic-bezier(.2,.8,.2,1);
-}
+.trade-scene { perspective:1000px; height:240px; position:relative; margin:10px 0; }
+.trade-side { position:absolute; top:50%; width:90px; height:90px; border-radius:16px; background:linear-gradient(160deg,var(--card),var(--panel)); border:2px solid var(--border); display:flex; align-items:center; justify-content:center; font-size:40px; transition:all .8s cubic-bezier(.2,.8,.2,1); box-shadow:0 10px 24px rgba(0,0,0,.5); }
+.trade-side img { width:100%; height:100%; object-fit:cover; border-radius:14px; }
+.trade-left { left:20px; transform:translateY(-50%) rotateY(15deg); }
+.trade-right { right:20px; transform:translateY(-50%) rotateY(-15deg); }
+.trade-left.swap { transform:translateY(-50%) translateX(120px) rotateY(0deg); }
+.trade-right.swap { transform:translateY(-50%) translateX(-120px) rotateY(0deg); }
+.trade-arrow { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); font-size:28px; color:var(--gold); animation:floaty 1.5s ease-in-out infinite; }
 
 @media (max-width:860px) { .grid { grid-template-columns:repeat(3,1fr); } .mech-grid { grid-template-columns:1fr; } .pass-levels { grid-template-columns:repeat(3,1fr); } }
 @media (max-width:600px) { .grid { grid-template-columns:repeat(2,1fr); gap:9px; } .card-img { height:110px; } .wallet-cards { grid-template-columns:1fr; } .b-nav-btn { font-size:10px; padding:5px 3px; } .roulette-prizes { grid-template-columns:repeat(2,1fr); } .pass-levels { grid-template-columns:repeat(2,1fr); } }
@@ -511,9 +399,7 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
         <div class="tg-profile" id="tgProfile">
             <button class="tg-back" onclick="goTab('market')">‹</button>
             <div class="tg-decor" id="tgDecor"></div>
-            <div class="tg-avatar-wrap">
-                <div class="tg-avatar" id="uAvatar">❄</div>
-            </div>
+            <div class="tg-avatar-wrap"><div class="tg-avatar" id="uAvatar">❄</div></div>
             <div class="tg-name-row">
                 <h2 id="uName">Гость</h2>
                 <span class="tg-badge" id="uBadge" style="display:none">✅</span>
@@ -527,10 +413,7 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
                 <button class="tg-action" onclick="openProfileEdit()"><span class="tg-action-icon">✏️</span><span class="tg-action-lbl">Настроить</span></button>
             </div>
             <div class="tg-link-card">
-                <div>
-                    <div class="tg-link-title">Реферальная ссылка</div>
-                    <div class="tg-link-url" id="refLink">https://tagenmarket.onrender.com/?ref=0</div>
-                </div>
+                <div><div class="tg-link-title">Реферальная ссылка</div><div class="tg-link-url" id="refLink">https://tagenmarket.onrender.com/?ref=0</div></div>
                 <button class="tg-link-copy" onclick="copyRefLink()">⧉</button>
             </div>
         </div>
@@ -620,10 +503,10 @@ h2 { font-size:18px; margin:18px 0 10px; text-shadow:0 0 12px rgba(108,196,255,.
 <div class="modal" id="roleModal"><div class="modal-box"><h3>Роль</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px" id="roleSub"></p><select class="m-input" id="roleSelect"><option value="user">👤 Пользователь</option><option value="moder">🛡 Модератор</option></select><button class="btn-primary" onclick="adminSetRole()" style="width:100%;margin-bottom:8px">Применить</button><button class="btn-glass" onclick="closeM('roleModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="sellerModal"><div class="modal-box" style="max-width:450px"><h3 id="sellerName">Продавец</h3><div id="sellerBody" style="text-align:left;font-size:13px;max-height:60vh;overflow-y:auto;margin:10px 0"></div><button class="btn-glass" onclick="closeM('sellerModal')" style="width:100%">Закрыть</button></div></div>
 <div class="modal" id="reviewModal"><div class="modal-box"><h3>Отзыв</h3><div class="stars-row" id="reviewStars"></div><input type="text" class="m-input" id="reviewText" placeholder="Комментарий"><button class="btn-primary" onclick="submitReview()" style="width:100%;margin-bottom:8px">Отправить</button><button class="btn-glass" onclick="closeM('reviewModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="profileEditModal"><div class="modal-box"><h3>✏️ Настроить профиль</h3><div class="edit-avatar" style="display:flex;justify-content:center;margin-bottom:12px"><input type="text" id="editAvatar" maxlength="2" placeholder="❄" style="width:60px;height:60px;text-align:center;font-size:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:#fff;outline:none"></div><input type="text" class="m-input" id="editBio" placeholder="Био (до 200)" maxlength="200"><button class="btn-primary" onclick="saveProfile()" style="width:100%;margin-bottom:8px">Сохранить</button><button class="btn-glass" onclick="closeM('profileEditModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="profileEditModal"><div class="modal-box"><h3>✏️ Настроить профиль</h3><div style="display:flex;justify-content:center;margin-bottom:12px"><input type="text" id="editAvatar" maxlength="2" placeholder="❄" style="width:60px;height:60px;text-align:center;font-size:30px;background:var(--card);border:1px solid var(--border);border-radius:16px;color:#fff;outline:none"></div><input type="text" class="m-input" id="editBio" placeholder="Био (до 200)" maxlength="200"><button class="btn-primary" onclick="saveProfile()" style="width:100%;margin-bottom:8px">Сохранить</button><button class="btn-glass" onclick="closeM('profileEditModal')" style="width:100%">Отмена</button></div></div>
 <div class="modal" id="pinModal"><div class="modal-box" style="max-width:450px"><h3>📌 Закрепить NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">До 5 NFT. Отображаются вокруг аватара.</p><div class="grid" id="pinGrid" style="grid-template-columns:repeat(3,1fr)"></div><button class="btn-glass" onclick="closeM('pinModal')" style="width:100%;margin-top:10px">Закрыть</button></div></div>
 <div class="modal" id="winterCaseModal"><div class="modal-box"><h3>❄ Зимний кейс</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">5 TON. Внутри: 10⭐ / 25⭐ / 2 TON / редкий NFT.</p><button class="btn-primary" onclick="doWinterCase()" style="width:100%;margin-bottom:8px">Открыть</button><button class="btn-glass" onclick="closeM('winterCaseModal')" style="width:100%">Отмена</button></div></div>
-<div class="modal" id="craftModal"><div class="modal-box" style="max-width:460px"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 редкий</p><div class="craft-scene" id="craftScene"></div><input type="text" class="m-input" id="craftSlug" placeholder="Slug (например snowglobe)"><button class="btn-primary" onclick="startCraft()" style="width:100%;margin-bottom:8px">Крафтить</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
+<div class="modal" id="craftModal"><div class="modal-box" style="max-width:500px"><h3>⚒ Крафт NFT</h3><p style="color:var(--muted);font-size:12px;margin-bottom:10px">3 одинаковых NFT + 2 TON → 1 редкий. Выбери NFT из инвентаря.</p><div class="craft-scene" id="craftScene"></div><div class="craft-avail" id="craftAvail"></div><div class="craft-selected" id="craftSelected" style="display:none"><div class="craft-selected-img" id="craftSelectedImg"></div><div class="craft-selected-info"><div class="craft-selected-name" id="craftSelectedName"></div><div class="craft-selected-count" id="craftSelectedCount"></div></div></div><button class="btn-primary" id="craftBtn" onclick="startCraft()" style="width:100%;margin-bottom:8px" disabled>Выбери NFT</button><button class="btn-glass" onclick="closeM('craftModal')" style="width:100%">Отмена</button></div></div>
 <div class="craft-flash" id="craftFlash"></div>
 <div class="modal" id="tradeAnimModal"><div class="modal-box" style="max-width:460px"><h3>🔄 Обмен NFT</h3><div class="trade-scene" id="tradeScene"><div class="trade-side trade-left" id="tradeLeft"></div><div class="trade-arrow">⇄</div><div class="trade-side trade-right" id="tradeRight"></div></div><div id="tradeResult" style="font-size:14px;color:var(--gold);font-weight:800;margin:10px 0;min-height:24px"></div><button class="btn-glass" onclick="closeM('tradeAnimModal')" style="width:100%">Закрыть</button></div></div>
 <div class="modal" id="alertModal"><div class="modal-box"><h3>🔔 Алерт цены</h3><input type="text" class="m-input" id="alertSlug" placeholder="Slug"><input type="number" class="m-input" id="alertPrice" placeholder="Цена TON"><button class="btn-primary" onclick="createAlert()" style="width:100%;margin-bottom:8px">Создать</button><button class="btn-glass" onclick="closeM('alertModal')" style="width:100%">Отмена</button></div></div>
@@ -663,6 +546,7 @@ let marketData = [], watchlist = [];
 let curSellerId = null, curReviewRating = 5;
 let sseConn = null;
 let seasonData = null;
+let craftSelectedSlug = null;
 
 const RAW = `Plush Pepe|plushpepe|nft|2500|🐸
 Algorithm Cup|algorithmcup|nft|1450|🏆
@@ -1027,16 +911,55 @@ function buySeason() {
 }
 
 /* ===== 3D КРАФТ ===== */
-function openCraft() {
+async function openCraft() {
     if(!currentUser) return toast('⚠️ Войдите');
+    craftSelectedSlug = null;
     document.getElementById('craftScene').innerHTML = '';
-    document.getElementById('craftSlug').value = '';
+    document.getElementById('craftSelected').style.display = 'none';
+    const btn = document.getElementById('craftBtn');
+    btn.disabled = true;
+    btn.innerText = 'Выбери NFT';
+
+    const inv = await (await fetch(API+'/api/inventory/'+currentUser.id)).json();
+    const counts = {}; const names = {}; const emojis = {};
+    inv.forEach(i => {
+        counts[i.nft_slug] = (counts[i.nft_slug] || 0) + 1;
+        names[i.nft_slug] = i.nft_name;
+        emojis[i.nft_slug] = i.nft_emoji;
+    });
+    const available = Object.keys(counts).filter(s => counts[s] >= 3).sort((a,b)=>counts[b]-counts[a]);
+
+    const box = document.getElementById('craftAvail');
+    if(!available.length) {
+        box.innerHTML = '<div class="empty">Нет 3 одинаковых NFT.<br>Купи на рынке или скрафти из других.</div>';
+    } else {
+        box.innerHTML = available.map(s => `
+            <div class="craft-pick" data-slug="${s}" onclick="pickCraft('${s}', ${counts[s]}, '${(names[s]||'').replace(/'/g,"\\'")}', '${emojis[s]||'❄'}')">
+                <img src="${imgUrl(s,1)}" onerror="this.style.display='none';this.parentElement.querySelector('.pick-name').innerText='${emojis[s]||'❄'}'">
+                <div class="pick-name">${names[s]}</div>
+                <div class="pick-count ok">×${counts[s]}</div>
+            </div>
+        `).join('');
+    }
     document.getElementById('craftModal').style.display='flex';
 }
 
+function pickCraft(slug, count, name, emoji) {
+    craftSelectedSlug = slug;
+    document.querySelectorAll('.craft-pick').forEach(el => { el.classList.toggle('active', el.dataset.slug === slug); });
+    const sel = document.getElementById('craftSelected');
+    sel.style.display = 'flex';
+    document.getElementById('craftSelectedImg').innerHTML = `<img src="${imgUrl(slug,1)}" onerror="this.style.display='none'">`;
+    document.getElementById('craftSelectedName').innerText = name;
+    document.getElementById('craftSelectedCount').innerText = `${count} NFT · нужно 3`;
+    const btn = document.getElementById('craftBtn');
+    btn.disabled = false;
+    btn.innerText = 'Крафтить (2 TON)';
+}
+
 async function startCraft() {
-    const slug = document.getElementById('craftSlug').value.trim();
-    if(!slug) return toast('⚠️ Slug');
+    if(!craftSelectedSlug) return toast('⚠️ Выбери NFT');
+    const slug = craftSelectedSlug;
     const scene = document.getElementById('craftScene');
     scene.innerHTML = '';
     const urls = [0,1,2].map(i => imgUrl(slug, 1));
@@ -1046,6 +969,12 @@ async function startCraft() {
         card.innerHTML = `<img src="${urls[i]}" onerror="this.style.display='none'">`;
         scene.appendChild(card);
     }
+    document.getElementById('craftAvail').style.opacity = '0.3';
+    document.getElementById('craftSelected').style.display = 'none';
+    const btn = document.getElementById('craftBtn');
+    btn.disabled = true;
+    btn.innerText = 'Крафтим...';
+
     await new Promise(r => setTimeout(r, 600));
     for (let i=0; i<3; i++) {
         const card = scene.children[i];
@@ -1062,13 +991,21 @@ async function startCraft() {
     result.innerHTML = '❄';
     scene.appendChild(result);
     setTimeout(()=>result.classList.add('show'), 100);
+
     const r = await fetch(API+'/api/craft',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({userId:currentUser.id, slug})});
     const d = await r.json();
-    if(d.error) { toast('❌ '+d.error); closeM('craftModal'); return; }
-    toast('⚒ Скрафчено: '+d.result);
+    if(d.error) {
+        toast('❌ '+d.error);
+        document.getElementById('craftAvail').style.opacity = '1';
+        btn.disabled = false;
+        btn.innerText = 'Крафтить (2 TON)';
+        closeM('craftModal');
+        return;
+    }
     result.innerHTML = `<img src="${imgUrl(d.result,1)}" style="width:100%;height:100%;object-fit:cover;border-radius:16px" onerror="this.parentElement.innerText='❄'">`;
+    toast('⚒ Скрафчено: '+d.result);
     refreshBalance(); loadProfile();
-    setTimeout(()=>{ closeM('craftModal'); scene.innerHTML=''; }, 1800);
+    setTimeout(()=>{ closeM('craftModal'); scene.innerHTML=''; craftSelectedSlug=null; }, 1800);
 }
 
 /* ===== 3D ТРЕЙД ===== */
@@ -1131,9 +1068,7 @@ async function loadProfile() {
                 <div class="tg-decor-item" title="${p.nft_name}">
                     <img src="${imgUrl(p.nft_slug,1)}" onerror="this.style.display='none'; this.parentElement.innerText='${p.nft_emoji||'❄'}'">
                 </div>`).join('');
-        } else {
-            decor.innerHTML = '';
-        }
+        } else { decor.innerHTML = ''; }
         const pinnedBox = document.getElementById('pinnedListBlock');
         if(list.length) {
             pinnedBox.innerHTML = list.map(p=>`
@@ -1141,9 +1076,7 @@ async function loadProfile() {
                     <div><strong>${p.nft_emoji} ${p.nft_name}</strong></div>
                     <button class="btn-red" style="padding:4px 8px;font-size:10px" onclick="unpinNft('${p.nft_slug}')">Открепить</button>
                 </div>`).join('');
-        } else {
-            pinnedBox.innerHTML = '<div class="empty">Нет закреплённых</div>';
-        }
+        } else { pinnedBox.innerHTML = '<div class="empty">Нет закреплённых</div>'; }
     } catch(e) {}
     renderMechs();
     loadAlerts();
