@@ -448,6 +448,49 @@ db.exec(`
     claimed INTEGER DEFAULT 0,
     UNIQUE(user_id, code, day)
   );
+  CREATE TABLE IF NOT EXISTS daily_streaks (
+    user_id INTEGER PRIMARY KEY,
+    days INTEGER DEFAULT 0,
+    last_claim INTEGER DEFAULT 0
+  );
+  CREATE TABLE IF NOT EXISTS referrals_v2 (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    referrer_id INTEGER,
+    referred_id INTEGER UNIQUE,
+    reward_paid INTEGER DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS lootboxes (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    tier TEXT,
+    prize TEXT,
+    prize_value REAL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  );
+  CREATE TABLE IF NOT EXISTS auction_watchers (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    auction_id INTEGER,
+    UNIQUE(user_id, auction_id)
+  );
+  CREATE TABLE IF NOT EXISTS achievements_v2 (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    code TEXT,
+    unlocked_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UNIQUE(user_id, code)
+  );
+  CREATE TABLE IF NOT EXISTS quests_v2 (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    code TEXT,
+    progress INTEGER DEFAULT 0,
+    target INTEGER DEFAULT 1,
+    claimed INTEGER DEFAULT 0,
+    day TEXT,
+    UNIQUE(user_id, code, day)
+  );
 `);
 
 const migrations = [
